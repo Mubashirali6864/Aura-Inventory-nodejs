@@ -65,11 +65,31 @@ app.use((req, res, next) => {
 const { generateId, stripUndefined, roundMoney } = require('./utils.js');
 
 // Database and Backups Connection
-const dataPath = process.env.APP_DATA_PATH || __dirname;
+const hostingerDataDir = '/home/u835687348/domains/cms.multiplebusinesscompany.com/app_data';
+let defaultDataPath = __dirname;
+if (process.env.APP_ENV !== 'test') {
+    try {
+        if (fs.existsSync('/home/u835687348/domains/cms.multiplebusinesscompany.com')) {
+            if (!fs.existsSync(hostingerDataDir)) {
+                fs.mkdirSync(hostingerDataDir, { recursive: true });
+            }
+            defaultDataPath = hostingerDataDir;
+        }
+    } catch (_) { }
+}
+
+const dataPath = process.env.APP_DATA_PATH || defaultDataPath;
 const dbPath = path.join(dataPath, 'database.sqlite');
 const backupsDir = path.join(dataPath, 'backups');
 if (!fs.existsSync(backupsDir)) {
     fs.mkdirSync(backupsDir, { recursive: true });
+}
+
+if (process.env.APP_ENV !== 'test' && dataPath !== __dirname && !fs.existsSync(dbPath) && fs.existsSync(path.join(__dirname, 'database.sqlite'))) {
+    try {
+        fs.copyFileSync(path.join(__dirname, 'database.sqlite'), dbPath);
+        console.log('[Backend] Seeded persistent database from baseline.');
+    } catch (_) { }
 }
 console.log(`[Backend] Using database at: ${dbPath}`);
 console.log(`[Backend] Backups directory at: ${backupsDir}`);
@@ -100,7 +120,7 @@ const initDb = (callback) => {
                             syncProductNamesWithHistoricalRecords(),
                             reconcileInvoiceCounter(),
                             ensurePurchaseInitialPaid()
-                        ]).catch(() => {}).then(() => {
+                        ]).catch(() => { }).then(() => {
                             if (callback) callback(null);
                             resolve(db);
                         });
@@ -171,7 +191,7 @@ const createBackupFile = (prefix = 'backup') => {
                 .sort((a, b) => b.mtime - a.mtime);
             if (manualFiles.length > 25) {
                 manualFiles.slice(25).forEach(f => {
-                    try { fs.unlinkSync(f.path); } catch (_) {}
+                    try { fs.unlinkSync(f.path); } catch (_) { }
                 });
             }
         }
@@ -227,7 +247,7 @@ const ensureHourlyBackup = () => {
 
         if (hourlyFiles.length > 24) {
             hourlyFiles.slice(24).forEach(file => {
-                try { fs.unlinkSync(file.path); } catch (_) {}
+                try { fs.unlinkSync(file.path); } catch (_) { }
             });
         }
     } catch (e) {
@@ -377,14 +397,14 @@ const mergeDuplicateProducts = async () => {
         console.log('[Startup Reconciler] Checking for duplicate products...');
         const products = await getAll('products');
         const groups = {};
-        
+
         for (const p of products) {
             const name = (p.name || '').trim().toLowerCase();
             const size = (p.size || '').trim().toLowerCase();
             const unit = (p.unit || '').trim().toLowerCase();
             const shopId = p.shopId || 'shop-1';
             const key = `${shopId}::${name}::${size}::${unit}`;
-            
+
             if (!groups[key]) groups[key] = [];
             groups[key].push(p);
         }
@@ -657,7 +677,7 @@ const reconcileInvoiceCounter = () => {
                     const d = JSON.parse(r.data);
                     const inv = Number(d.invoiceNumber);
                     if (!isNaN(inv) && inv > maxInv) maxInv = inv;
-                } catch (e) {}
+                } catch (e) { }
             });
             db.get(`SELECT value FROM counters WHERE id = 'invoiceNumber'`, (err, row) => {
                 const currentNumber = row ? row.value : 0;
@@ -686,7 +706,7 @@ const getNextInvoiceNumber = () => {
                         const d = JSON.parse(r.data);
                         const inv = Number(d.invoiceNumber);
                         if (!isNaN(inv) && inv > maxInv) maxInv = inv;
-                    } catch (e) {}
+                    } catch (e) { }
                 });
             }
             db.get(`SELECT value FROM counters WHERE id = 'invoiceNumber'`, (err, row) => {
@@ -741,7 +761,7 @@ app.get('/api/products', async (req, res) => {
             };
         });
         res.json(enriched);
-    } 
+    }
     catch (error) { res.status(500).json({ error: error.message }); }
 });
 
@@ -799,19 +819,19 @@ app.post('/api/products', async (req, res) => {
             if (newProduct.stock > 0 && newProduct.supplierId && newProduct.purchasePrice > 0) {
                 const totalAmount = newProduct.stock * newProduct.purchasePrice;
                 const actualPaidAmount = Number(paidAmount) || 0;
-                
+
                 const purchaseId = generateId();
                 const date = Date.now();
                 const purchase = {
-                    id: purchaseId, 
-                    supplierId: newProduct.supplierId, 
-                    supplierName: newProduct.companyName || newProduct.supplierName || (supplier ? (supplier.shopName || supplier.name) : 'Unknown'), 
-                    totalAmount: totalAmount, 
-                    paidAmount: actualPaidAmount, 
+                    id: purchaseId,
+                    supplierId: newProduct.supplierId,
+                    supplierName: newProduct.companyName || newProduct.supplierName || (supplier ? (supplier.shopName || supplier.name) : 'Unknown'),
+                    totalAmount: totalAmount,
+                    paidAmount: actualPaidAmount,
                     initialPaid: actualPaidAmount,
-                    remainingAmount: totalAmount - actualPaidAmount, 
-                    createdAt: date, 
-                    shopId: newProduct.shopId || 'shop-1', 
+                    remainingAmount: totalAmount - actualPaidAmount,
+                    createdAt: date,
+                    shopId: newProduct.shopId || 'shop-1',
                     items: [{
                         productId: id,
                         name: newProduct.name,
@@ -833,13 +853,13 @@ app.post('/api/products', async (req, res) => {
                 if (actualPaidAmount > 0) {
                     const paymentId = generateId();
                     await insert('supplierPayments', paymentId, {
-                        id: paymentId, 
-                        supplierId: newProduct.supplierId, 
+                        id: paymentId,
+                        supplierId: newProduct.supplierId,
                         purchaseId: purchaseId,
                         isImmediate: true,
-                        amount: actualPaidAmount, 
-                        createdAt: date, 
-                        method: 'Cash', 
+                        amount: actualPaidAmount,
+                        createdAt: date,
+                        method: 'Cash',
                         note: `Immediate payment for initial stock of ${newProduct.name}`
                     });
                 }
@@ -1300,7 +1320,7 @@ app.get('/api/sales/next-invoice', async (req, res) => {
                         const d = JSON.parse(r.data);
                         const inv = Number(d.invoiceNumber);
                         if (!isNaN(inv) && inv > maxInv) maxInv = inv;
-                    } catch (e) {}
+                    } catch (e) { }
                 });
             }
             db.get(`SELECT value FROM counters WHERE id = 'invoiceNumber'`, (err, row) => {
@@ -1407,9 +1427,9 @@ app.post('/api/sales', async (req, res) => {
             if (!originalSale && targetInvoiceNum) {
                 const allSales = await getAll('sales');
                 const numOnly = String(targetInvoiceNum).replace(/[^0-9]/g, '');
-                originalSale = allSales.find(s => 
-                    s.invoiceNumber === Number(targetInvoiceNum) || 
-                    String(s.invoiceNumber) === String(targetInvoiceNum) || 
+                originalSale = allSales.find(s =>
+                    s.invoiceNumber === Number(targetInvoiceNum) ||
+                    String(s.invoiceNumber) === String(targetInvoiceNum) ||
                     (numOnly && String(s.invoiceNumber) === numOnly) ||
                     (String(targetInvoiceNum).length >= 8 && s.id && s.id.toLowerCase().startsWith(String(targetInvoiceNum).toLowerCase()))
                 );
@@ -1428,7 +1448,7 @@ app.post('/api/sales', async (req, res) => {
                 const pid = item.id || item.productId;
                 const origItem = (originalSale.items || []).find(it => (it.id || it.productId) === pid || (it.name && item.name && it.name.trim().toLowerCase() === item.name.trim().toLowerCase()));
                 if (!origItem) {
-                    return res.status(400).json({ error: `Item "${item.name || pid}" was not part of original invoice #${originalSale.invoiceNumber || originalSale.id.substring(0,8)}.` });
+                    return res.status(400).json({ error: `Item "${item.name || pid}" was not part of original invoice #${originalSale.invoiceNumber || originalSale.id.substring(0, 8)}.` });
                 }
                 const soldQty = Number(origItem.quantity) || 0;
                 const alreadyReturnedQty = Number(origItem.returnedQuantity) || 0;
@@ -1492,9 +1512,9 @@ app.post('/api/sales', async (req, res) => {
 
                 // Support explicit ledger balance return (revert from customer credit debt rather than drawer cash)
                 const isRevertToCredit = customerDetails.paymentType === 'Pending' ||
-                                         customerDetails.refundMethod === 'credit' ||
-                                         customerDetails.revertToBalance === true ||
-                                         (customerDetails.amountPaid !== undefined && customerDetails.amountPaid !== null && Number(customerDetails.amountPaid) === 0);
+                    customerDetails.refundMethod === 'credit' ||
+                    customerDetails.revertToBalance === true ||
+                    (customerDetails.amountPaid !== undefined && customerDetails.amountPaid !== null && Number(customerDetails.amountPaid) === 0);
 
                 if (isRevertToCredit) {
                     debtCredited = returnAmount;
@@ -1675,14 +1695,18 @@ const voidSale = async (saleId) => {
         err.status = 400;
         throw err;
     }
-    // 1. Revert product stock (if Sale, restore stock; if Return, deduct stock)
+    // 1. Revert product stock (if Sale, restore unreturned stock; if Return, deduct stock)
     if (sale.type !== 'Quotation' && sale.items && Array.isArray(sale.items)) {
         for (const item of sale.items) {
             const pid = item.id || item.productId;
-            if (!pid) continue;
+            if (!pid || pid === 'adjustment') continue;
             const product = await getById('products', pid);
             if (product) {
-                const stockChange = sale.type === 'Return' ? -(Number(item.quantity) || 0) : (Number(item.quantity) || 0);
+                // If a portion of this item was already returned, the return ALREADY restored that stock.
+                // Revert only the net remaining unreturned quantity to avoid double-counting stock.
+                const returnedQty = sale.type === 'Sale' ? (Number(item.returnedQuantity) || 0) : 0;
+                const netQtyToRestore = Math.max(0, (Number(item.quantity) || 0) - returnedQty);
+                const stockChange = sale.type === 'Return' ? -(Number(item.quantity) || 0) : netQtyToRestore;
                 await update('products', pid, { stock: Math.max(0, (product.stock || 0) + stockChange) });
             }
         }
@@ -1725,20 +1749,38 @@ const voidSale = async (saleId) => {
             });
         }
     }
-    // 2. Revert customer balance if applicable
+    // 2. Revert customer ledger
     if (sale.customerId && sale.type !== 'Quotation') {
         const customer = await getById('customers', sale.customerId);
         if (customer) {
             const isReturn = sale.type === 'Return';
             const saleTotal = Number(sale.total) || 0;
-            const debtCredited = Number(sale.debtCredited ?? sale.customerDetails?.debtCredited ?? (isReturn ? (sale.total || 0) : 0));
-            const saleRem = isReturn ? debtCredited : (Number(sale.remainingBalance) || 0);
-            const salePaid = Number(sale.initialPaid ?? sale.amountPaid) || 0;
-            await update('customers', sale.customerId, {
-                balance: roundMoney((customer.balance || 0) + (isReturn ? debtCredited : -saleRem)),
-                totalPurchased: roundMoney((customer.totalPurchased || 0) + (isReturn ? saleTotal : -saleTotal)),
-                totalPaid: roundMoney((customer.totalPaid || 0) + (isReturn ? salePaid : -salePaid))
-            });
+            const saleInitialPaid = Number(sale.initialPaid ?? (sale.customerDetails?.amountPaid) ?? 0);
+
+            if (isReturn) {
+                const debtCredited = Number(sale.debtCredited ?? sale.customerDetails?.debtCredited ?? (sale.total || 0));
+                await update('customers', sale.customerId, {
+                    balance: roundMoney((customer.balance || 0) + debtCredited),
+                    totalPurchased: roundMoney((customer.totalPurchased || 0) + saleTotal),
+                    totalPaid: roundMoney((customer.totalPaid || 0) + saleInitialPaid)
+                });
+            } else {
+                // Calculate unreturned portion of this sale
+                const returnedTotal = (sale.items || []).reduce((acc, it) =>
+                    acc + (Number(it.returnedQuantity) || 0) * (Number(it.customUnitPrice ?? it.salePrice ?? it.price ?? 0)), 0);
+                const unreturnedTotal = Math.max(0, roundMoney(saleTotal - returnedTotal));
+
+                // Original debt created by this sale (total minus checkout payment)
+                const origDebtCreated = Math.max(0, roundMoney(saleTotal - saleInitialPaid));
+                // If returns occurred, return already credited debt by returnedTotal
+                const unreturnedDebtToReverse = Math.max(0, roundMoney(origDebtCreated - Math.min(origDebtCreated, returnedTotal)));
+
+                await update('customers', sale.customerId, {
+                    balance: roundMoney((customer.balance || 0) - unreturnedDebtToReverse),
+                    totalPurchased: roundMoney(Math.max(0, (customer.totalPurchased || 0) - unreturnedTotal)),
+                    totalPaid: roundMoney(Math.max(0, (customer.totalPaid || 0) - saleInitialPaid))
+                });
+            }
         }
     }
     // 3. Cleanly void linked customer settlement payments
@@ -1912,7 +1954,7 @@ app.post('/api/purchases', async (req, res) => {
                             const pName = (product.name || '').trim().toLowerCase();
                             const pSize = (product.size || '').trim().toLowerCase();
                             const pUnit = (product.unit || '').trim().toLowerCase();
-                            let shopProduct = allProducts.find(p => 
+                            let shopProduct = allProducts.find(p =>
                                 p.shopId === targetShop &&
                                 (p.name || '').trim().toLowerCase() === pName &&
                                 (p.size || '').trim().toLowerCase() === pSize &&
@@ -2190,13 +2232,13 @@ app.post('/api/expenses', async (req, res) => {
         const effectiveDesc = (description || effectiveTitle).trim();
         const reqShopId = req.body.shopId ? String(req.body.shopId).trim().toLowerCase().replace(' ', '-') : 'shop-1';
         const finalShopId = reqShopId === 'all' ? 'shop-1' : reqShopId;
-        const newExpense = { 
-            ...stripUndefined(req.body), 
-            title: effectiveTitle, 
-            description: effectiveDesc, 
-            amount: parsedAmount, 
+        const newExpense = {
+            ...stripUndefined(req.body),
+            title: effectiveTitle,
+            description: effectiveDesc,
+            amount: parsedAmount,
             shopId: finalShopId,
-            createdAt: Date.now() 
+            createdAt: Date.now()
         };
         await insert('expenses', id, newExpense);
         res.status(201).json({ id, ...newExpense });
@@ -2711,7 +2753,7 @@ app.post('/api/auth/change-password', async (req, res) => {
         if (oldPassword !== currentPass) {
             return res.status(400).json({ error: 'Current password is incorrect.' });
         }
-        
+
         const cleanPass = newPassword.trim();
         if (setting) {
             await update('settings', 'admin_password', { value: cleanPass, updatedAt: Date.now() });

@@ -1,7 +1,7 @@
-# Graph Report - Aura Inventory nodejs  (2026-11-28)
+# Graph Report - Aura Inventory nodejs  (2026-11-30)
 
 ## Corpus Check
-- 822 files · ~1,554,997 words
+- 822 files · ~1,555,191 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 2, .jsonl 2, .sqlite 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `53044a02`
+- Built from commit: `6d304c94`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
