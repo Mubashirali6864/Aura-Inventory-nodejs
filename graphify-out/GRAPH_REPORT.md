@@ -1,17 +1,17 @@
-# Graph Report - Aura Inventory nodejs  (2026-11-30)
+# Graph Report - Aura Inventory nodejs  (2026-12-05)
 
 ## Corpus Check
-- 822 files · ~1,555,191 words
+- 824 files · ~1,556,520 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 2, .jsonl 2, .sqlite 2)
 
 ## Summary
-- 13652 nodes · 17419 edges · 788 communities (746 shown, 42 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 278 edges (avg confidence: 0.89)
+- 13662 nodes · 17440 edges · 778 communities (736 shown, 42 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 279 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6d304c94`
+- Built from commit: `6ac4fa40`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,20 +20,20 @@
 - package.json
 - MASTER QA & SECURITY AUDIT REPORT — AURA INVENTORY NODEJS
 - 3. Architectural Decision Records (ADRs)
-- offline-font-browser.test.mjs
+- _promote_specific
 - semantic-radar.test.mjs
 - compileWorkflowInternal
 - ATS Validator Architect
 - real-repository-proof.test.mjs
 - generate-viewer.test.mjs
-- workflow-compiler.mjs
+- archify.mjs
 - Q: Why does body-parser connect Package Manifest & External Modules to Backend Server & API Setup?
 - 2. Phase 1: Completed Security & Stability Patches
 - ref_fs
 - architecture-delta.mjs
-- ref_node_child_process
+- .send
 - render-lifecycle.mjs
-- archify.mjs
+- fail
 - instinct-cli.py
 - render-architecture.mjs
 - geometry.mjs
@@ -43,7 +43,7 @@
 - test_parse_instinct.py
 - docs-lookup.md
 - 📋 Table of Contents
-- _promote_specific
+- load_all_instincts
 - counters (invoiceNumber: 1 live row)
 - customers (3 live rows)
 - payments (4 live rows)
@@ -61,11 +61,11 @@
 - Review Checklist
 - output-path.mjs
 - Supply Chain Strategist Agent
-- workflow-migration.test.mjs
+- workflow-compiler.mjs
 - webm-artifact.smoke.mjs
 - generated-validators.mjs
 - properties
-- cli.test.mjs
+- offline-font-browser.test.mjs
 - check-render-output.mjs
 - Windows Desktop E2E Testing
 - properties
@@ -95,8 +95,8 @@
 - :arrows_counterclockwise: Your Workflow Process
 - executeTransaction
 - layout-rules.test.mjs
-- workflow-v2.mjs
-- parse_spec
+- Paid Media PPC Campaign Strategist Agent
+- engineering-profile.test.mjs
 - runner.py
 - update-contract.mjs
 - Plankton Code Quality Skill
@@ -111,7 +111,7 @@
 - Command File Templates (Minimal Content)
 - System Architecture Document
 - validation_guards.test.cjs
-- archify/package.json
+- parse_spec
 - Civil Engineer Agent
 - Agent Self-Evaluation
 - $defs
@@ -135,7 +135,7 @@
 - properties
 - properties
 - golden.mjs
-- output-path.test.mjs
+- reader-layout-browser.test.mjs
 - Writing Hookify Rules
 - Santa Method
 - Execute - Multi-Model Collaborative Execution
@@ -191,7 +191,7 @@
 - Review Priorities (Vue-specific only)
 - Security Reviewer
 - tdd-guide.md
-- scripts
+- generate-brand-marks.mjs
 - i18n.test.mjs
 - items
 - repository
@@ -215,11 +215,11 @@
 - php-reviewer.md
 - planner.md
 - Refactor & Dead Code Cleaner
-- chapter-delta-preview.test.mjs
+- ordinary-model-floor.test.mjs
 - What You Must Do When Invoked
 - items
 - Paid Media Ad Creative Strategist Agent
-- ref_node_os
+- chapter-delta-preview.test.mjs
 - Continuous Learning Skill - DEPRECATED
 - observer-loop.sh
 - observe.sh
@@ -253,7 +253,7 @@
 - Review Priorities
 - Agent Introspection Debugging
 - Evaluation Criteria — Detailed Scoring Guide
-- generate-brand-marks.mjs
+- ensureDailyBackup
 - Workflow Renderer
 - items
 - assertSafeDirectory
@@ -303,7 +303,7 @@
 - entries
 - entries
 - workflow.schema.json
-- generate-validators.mjs
+- ref_node_fs
 - v1-compatibility.test.mjs
 - Config GC — Garbage Collection for Claude Code Setups
 - Context Budget
@@ -314,10 +314,10 @@
 - Instinct Import Command
 - Package Manager Setup
 - Update Documentation
-- Paid Media Search Query Analyst Agent
+- cli-output-types.test.mjs
 - ref_node_assert
 - Enable HPA if not active
-- story-carrier.test.mjs
+- ref_node_url
 - Archify JSON IR Schemas
 - Aura Furniture Management & POS System (Shan-e-Aziz POS)
 - Process
@@ -334,7 +334,7 @@
 - Delivery contract
 - items
 - Image Prompt Engineer Agent
-- relationship-lens.test.mjs
+- route-journey.test.mjs
 - LinkedIn Content Creator
 - release-identity.test.mjs
 - Persona Walkthrough Specialist
@@ -348,10 +348,10 @@
 - Update Codemaps
 - 社交媒体 & 社区
 - wraps
-- ref_node_fs
-- Paid Media PPC Campaign Strategist Agent
-- reader-layout-browser.test.mjs
-- load_all_instincts
+- preview-contract.test.mjs
+- relationship-permalink.test.mjs
+- Paid Media Search Query Analyst Agent
+- preset-tryon.test.mjs
 - brand-marks.test.mjs
 - 🤝 M&A Integration Manager Agent
 - graphify reference: query, path, explain
@@ -359,7 +359,7 @@
 - Hook System Overview
 - Paid Media Programmatic & Display Buyer Agent
 - Threat Detection Engineer Agent
-- share-card-export.test.mjs
+- reach-share-card.test.mjs
 - 🔐 Data Privacy Officer Agent
 - Ponytail Help
 - skill-comply: Automated Compliance Measurement
@@ -383,9 +383,9 @@
 - Sequence Renderer
 - dataflow.schema.json
 - variant
-- story-director-strip.test.mjs
+- semantic-legend-gateway.test.mjs
 - ⚙️ Operations Manager Agent
-- repair-receipt.test.mjs
+- relationship-direct-explorer.test.mjs
 - 🚨 Critical Rules You Must Follow
 - detect-project.sh
 - _validate_import_url
@@ -395,7 +395,7 @@
 - /learn - Extract Reusable Patterns
 - /learn-eval - Extract, Evaluate, then Save
 - Smart Commit
-- preview-contract.test.mjs
+- relationship-lens.test.mjs
 - Agent Personality
 - Offer & Lead Gen Strategist
 - TDD Evidence Report: Sales & Purchase Timestamp & Cashbook Ordering
@@ -415,10 +415,10 @@
 - point
 - viewBox
 - viewBox
-- xml.mjs
+- cli.test.mjs
 - Third-party notices
 - scan_dir_to_json
-- _redact_home_paths
+- story-carrier.test.mjs
 - FastAPI Review
 - GAN-Style Design Harness
 - Instinct Export Command
@@ -492,7 +492,7 @@
 - label
 - title
 - y
-- preset-tryon.test.mjs
+- chapter-handoff.test.mjs
 - label
 - width
 - session-guardian.sh
@@ -661,7 +661,7 @@
 - UI Finish-Gate Reviewer Agent Personality
 - Embedded Firmware Engineer
 - Marketing Reddit Community Builder
-- open-artifact.mjs
+- route-probe.test.mjs
 - Marketing Instagram Curator
 - 🧭 Product Manager Agent
 - Compliance Auditor Agent
@@ -737,7 +737,7 @@
 - 🌍 Cultural Intelligence Strategist
 - Code Reviewer Agent
 - SRE (Site Reliability Engineer) Agent
-- vertical-edge.test.mjs
+- XR Cockpit Interaction Specialist Agent Personality
 - Report Distribution Agent
 - Sales Data Extraction Agent
 - Review Priorities
@@ -749,26 +749,19 @@
 - Senior SecOps Engineer
 - 📋 Your Technical Deliverables
 - 🚨 Critical Rules You Must Follow
-- chapter-rail.test.mjs
-- finder.test.mjs
-- presentation.test.mjs
+- XR Immersive Developer Agent Personality
+- story-moment-link.test.mjs
+- _redact_home_paths
 - agency-agents/SKILL.md
-- story-beat-navigator.test.mjs
-- motion-governor.test.mjs
-- story-follow-camera.test.mjs
-- route-probe.test.mjs
+- agent-browser
 - 🔎 SAST & Secrets Detection — Full Pattern Reference
-- scripts
 - Refactor Clean
 - .require
 - Architecture Review Checklist
 - Recruitment Specialist Agent
-- XR Immersive Developer Agent Personality
 - 🕸️ Multi-Agent Systems Architect Agent
 - Topology Patterns
 - 🚀 Advanced Capabilities
-- diagram-guide.test.mjs
-- XR Interface Architect Agent Personality
 - China Labor Law Compliance
 - typescript-reviewer.md
 - Failure Mode Engineering
@@ -794,9 +787,6 @@
 - Headhunter Management
 - bias
 - Recruitment Data Analytics
-- document
-- Step 3 - Extract entities and relationships
-- devDependencies
 
 ## God Nodes (most connected - your core abstractions)
 1. `compileWorkflowInternal()` - 175 edges
@@ -813,27 +803,27 @@
 ## Surprising Connections (you probably didn't know these)
 - `3.5 Serialized ACID Transactions (`executeTransaction`) & Financial Precision` --references--> `executeTransaction()`  [INFERRED]
   architecture.md → backend/index.js
+- `4.1 Backup Subsystem Specifications` --references--> `ensureDailyBackup()`  [INFERRED]
+  architecture.md → backend/index.js
 - `HIGH -- Architecture` --references--> `update()`  [INFERRED]
   .agents/agents/java-reviewer.md → backend/index.js
 - `3.4 Startup Product Reconciler (`mergeDuplicateProducts`)` --references--> `mergeDuplicateProducts()`  [INFERRED]
   architecture.md → backend/index.js
 - `📑 Core Documentation Index` --references--> `stripUndefined()`  [INFERRED]
   README.md → backend/utils.js
-- `🏛️ Locus 2: The Vault (Storage & Integrity Core)` --references--> `executeTransaction()`  [INFERRED]
-  AGENTS.md → backend/index.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (788 total, 42 thin omitted)
+## Communities (778 total, 42 thin omitted)
 
 ### Community 0 - "index.js"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (35): app, backupsDir, bodyParser, cors, crypto, dbPath, ensurePurchaseInitialPaid(), express (+27 more)
 
 ### Community 1 - "package.json"
-Cohesion: 0.08
-Nodes (24): dependencies, body-parser, cors, dotenv, express, sqlite, sqlite3, description (+16 more)
+Cohesion: 0.06
+Nodes (31): dependencies, body-parser, cors, dotenv, express, sqlite, sqlite3, description (+23 more)
 
 ### Community 2 - "MASTER QA & SECURITY AUDIT REPORT — AURA INVENTORY NODEJS"
 Cohesion: 0.07
@@ -843,9 +833,9 @@ Nodes (29): 1. Executive Summary, 2. Architecture Map, 3. Test Environment & Met
 Cohesion: 0.14
 Nodes (14): 3. Architectural Decision Records (ADRs), ADR-002: Root `server.js` Passenger Wrapper for Hostinger Deployment, ADR-003: Pre-Bundled Frontend Assets in `dist/` Served via Express, ADR-004: In-Place JavaScript Bundle Patching for Live Hotfixes, ADR-005: 6-Hour Automated Database Snapshots & Pre-Restore Safety Copies, ADR-006: Dual-Token Authorization Guard on Database Factory Reset, ADR-007: Cashbook Settlement Disambiguation & Click-to-Highlight Linkage, ADR-008: Detailed Ledger Bidirectional Link Badges & Interactive Highlight (+6 more)
 
-### Community 4 - "offline-font-browser.test.mjs"
-Cohesion: 0.13
-Nodes (16): assertFontCss(), assertOfflineArtifact(), EXPECTED_FACES, FONT_LICENSE, inspectDocuments(), cssResources(), visit(), evaluate() (+8 more)
+### Community 4 - "_promote_specific"
+Cohesion: 0.08
+Nodes (26): cmd_promote(), _promote_auto(), _promote_specific(), Promote project-scoped instincts to global scope., Promote a specific instinct by ID from current project to global., Auto-promote instincts found in multiple projects., Validate instinct IDs before using them in filenames., _validate_instinct_id() (+18 more)
 
 ### Community 5 - "semantic-radar.test.mjs"
 Cohesion: 0.21
@@ -853,7 +843,7 @@ Nodes (9): CASES, __dirname, dragMouse(), evaluate(), loadArtifact(), observe(),
 
 ### Community 6 - "compileWorkflowInternal"
 Cohesion: 0.06
-Nodes (100): throwDiagnosticError(), withDiagnosticRecordingSuppressed(), pointInBox(), rectsOverlap(), segmentIntersectsRect(), compileWorkflowInternal(), acceptsFix(), authoredPinEvidence() (+92 more)
+Nodes (110): withDiagnosticRecordingSuppressed(), anchor(), automaticPortSpread(), defaultFromSide(), defaultToSide(), routeHonorsEndpointSides(), segmentIntersectsRect(), cloneWorkflow() (+102 more)
 
 ### Community 7 - "ATS Validator Architect"
 Cohesion: 0.04
@@ -867,9 +857,9 @@ Nodes (11): artifactPath, automaticMcoRoot(), cli, __dirname, experimentArtifact
 Cohesion: 0.17
 Nodes (8): PipeCdp, Design Rules, Input, Layout budget, Legend, Lifecycle Renderer, fragments, repoRoot
 
-### Community 10 - "workflow-compiler.mjs"
-Cohesion: 0.12
-Nodes (26): componentText, legendFootprint(), measuredEntryWidth(), measureLegend(), annotatedPath(), annotatePath(), formatErrors(), validateSchema() (+18 more)
+### Community 10 - "archify.mjs"
+Cohesion: 0.17
+Nodes (34): assertEvidenceType(), CHECK_FIXES, checkerDiagnostics(), [command, ...args], commandDeliver(), commandMigrate(), commandPreview(), commandRender() (+26 more)
 
 ### Community 11 - "Q: Why does body-parser connect Package Manifest & External Modules to Backend Server & API Setup?"
 Cohesion: 0.40
@@ -887,37 +877,37 @@ Nodes (26): bundlePath, content, fs, path, bundlePath, content, fs, path (+18 mo
 Cohesion: 0.05
 Nodes (80): addNodeMarker(), addState(), annotateArchitectureSideSvg(), architectureDeltaChangeRows(), ArchitectureDeltaError, BOUNDARY_FIELDS, boundaryChangeMap(), boundaryElements() (+72 more)
 
-### Community 15 - "ref_node_child_process"
-Cohesion: 0.04
-Nodes (89): executable(), findChrome(), findOnPath(), click(), key(), load(), run(), skillRoot (+81 more)
+### Community 15 - ".send"
+Cohesion: 0.05
+Nodes (81): click(), key(), load(), record(), run(), skillRoot, key(), load() (+73 more)
 
 ### Community 16 - "render-lifecycle.mjs"
-Cohesion: 0.05
-Nodes (114): componentContext(), renderBoundaryFrame(), renderBoundaryLabel(), renderComponent(), renderConnectionLabel(), renderConnectionPath(), renderSvg(), compositionFrames (+106 more)
+Cohesion: 0.04
+Nodes (128): renderBoundaryFrame(), renderBoundaryLabel(), renderComponent(), renderConnectionLabel(), renderConnectionPath(), renderSvg(), automaticPorts, compositionFrames (+120 more)
 
-### Community 17 - "archify.mjs"
-Cohesion: 0.12
-Nodes (50): assertEvidenceType(), CHECK_FIXES, checkerDiagnostics(), [command, ...args], commandBrands(), commandCheck(), commandCompare(), commandDeliver() (+42 more)
+### Community 17 - "fail"
+Cohesion: 0.20
+Nodes (16): commandBrands(), commandCheck(), commandCompare(), commandDemo(), commandDoctor(), commandExamples(), commandGuide(), commandVisualCheck() (+8 more)
 
 ### Community 18 - "instinct-cli.py"
 Cohesion: 0.05
 Nodes (55): _append_observations(), _assign_unique_slugs(), _cluster_by_keyword_overlap(), cmd_evolve(), _collect_pending_dirs(), _collect_pending_instincts(), _ensure_global_dirs(), _evolved_agent_name() (+47 more)
 
 ### Community 19 - "render-architecture.mjs"
-Cohesion: 0.05
-Nodes (74): DEFAULT_GRID, gridLayout(), resolveComponentPos(), validateGridPlacement(), alignFacingPorts(), architectureLegendEntries, automaticPorts, autoViewBoxFor() (+66 more)
+Cohesion: 0.06
+Nodes (53): DEFAULT_GRID, gridLayout(), resolveComponentPos(), validateGridPlacement(), alignFacingPorts(), architectureLegendEntries, automaticPorts, autoViewBoxFor() (+45 more)
 
 ### Community 20 - "geometry.mjs"
-Cohesion: 0.10
-Nodes (71): boundaryRect(), validateArchitecture(), flowLabelSize(), validateDataflow(), validateLifecycle(), messageLabel(), messageLabelBox(), segmentLabelBox() (+63 more)
+Cohesion: 0.11
+Nodes (63): validateArchitecture(), validateDataflow(), validateLifecycle(), segmentLabelBox(), validateSequence(), brandTopRailProblem(), recordDiagnostic(), asArray() (+55 more)
 
 ### Community 21 - "shared.mjs"
 Cohesion: 0.07
 Nodes (46): contextDirPath, projects, resolved, resolved, enriched, entries, projects, table (+38 more)
 
 ### Community 22 - "visual-check.mjs"
-Cohesion: 0.07
-Nodes (34): State Management (CRITICAL), baseReceipt(), CAPTURE_VIEWPORTS, CHROME_NO_SANDBOX_ENV, ChromeVisualBrowser, chromeVisualBrowserArgs(), cleanupCaptureSidecars(), contactSheetHtml() (+26 more)
+Cohesion: 0.06
+Nodes (45): State Management (CRITICAL), baseReceipt(), CAPTURE_VIEWPORTS, CHROME_NO_SANDBOX_ENV, ChromeVisualBrowser, chromeVisualBrowserArgs(), cleanupCaptureSidecars(), contactSheetHtml() (+37 more)
 
 ### Community 23 - "HarmonyOS Application Development Expert"
 Cohesion: 0.13
@@ -935,9 +925,9 @@ Nodes (10): Example: API usage, Example: Middleware setup, Examples, Output Form
 Cohesion: 0.06
 Nodes (34): Goal:, Goal:, Goal:, Goal:, Goal:, Goal:, Goal:, Goal: (+26 more)
 
-### Community 27 - "_promote_specific"
-Cohesion: 0.08
-Nodes (26): cmd_promote(), _promote_auto(), _promote_specific(), Promote project-scoped instincts to global scope., Promote a specific instinct by ID from current project to global., Auto-promote instincts found in multiple projects., Validate instinct IDs before using them in filenames., _validate_instinct_id() (+18 more)
+### Community 27 - "load_all_instincts"
+Cohesion: 0.10
+Nodes (22): cmd_export(), cmd_import(), load_all_instincts(), load_project_only_instincts(), Export instincts to file., Quote a string for safe YAML frontmatter serialization. Uses double quotes and…, Load all instincts: project-scoped + global. Project-scoped instincts take…, Load only project-scoped instincts (no global). In global fallback mode (no git… (+14 more)
 
 ### Community 41 - "Git Workflow Patterns"
 Cohesion: 0.04
@@ -959,9 +949,9 @@ Nodes (16): canonicalFuturePath(), canonicalize(), directoryIdentityKey(), direc
 Cohesion: 0.04
 Nodes (44): Advanced Capabilities, Balance Cost and Quality, Build an Efficient Supplier Management System, Communication Style, Compliance & ESG Management, Compliance & Ethical Procurement, Core Mission, Cost Control Methodology (+36 more)
 
-### Community 46 - "workflow-migration.test.mjs"
-Cohesion: 0.14
-Nodes (5): cli, __dirname, fixture, skillRoot, tmp
+### Community 46 - "workflow-compiler.mjs"
+Cohesion: 0.07
+Nodes (42): clone(), diagnostic(), expandableViewBox(), legacyLayoutProbe(), legacyRequirementProbe(), migrateWorkflowDocument(), requiredViewBoxFrom(), result() (+34 more)
 
 ### Community 47 - "webm-artifact.smoke.mjs"
 Cohesion: 0.08
@@ -969,19 +959,19 @@ Nodes (40): captureCopiedShareCard(), captureReachShareCard(), captureRouteShare
 
 ### Community 48 - "generated-validators.mjs"
 Cohesion: 0.06
-Nodes (44): architecture, dataflow, func3(), lifecycle, pattern17, pattern18, pattern20, pattern4 (+36 more)
+Nodes (43): architecture, dataflow, func3(), lifecycle, pattern17, pattern18, pattern20, pattern4 (+35 more)
 
 ### Community 49 - "properties"
 Cohesion: 0.05
 Nodes (44): $ref, type, type, minimum, type, $ref, $ref, $ref (+36 more)
 
-### Community 50 - "cli.test.mjs"
-Cohesion: 0.05
-Nodes (26): checker, cli, skillRoot, tmp, cli, __dirname, skillRoot, tmp (+18 more)
+### Community 50 - "offline-font-browser.test.mjs"
+Cohesion: 0.13
+Nodes (16): assertFontCss(), assertOfflineArtifact(), EXPECTED_FACES, FONT_LICENSE, inspectDocuments(), cssResources(), visit(), evaluate() (+8 more)
 
 ### Community 51 - "check-render-output.mjs"
-Cohesion: 0.09
-Nodes (31): checks, collectArrows(), collectCompositionFrames(), collectDesktopReadability(), collectLegendBoxes(), collectLegendCollisions(), collectRelationshipCrossings(), collectRelationshipLabelMasks() (+23 more)
+Cohesion: 0.07
+Nodes (43): DESKTOP_READABILITY_VIEWPORT, DESKTOP_READER_DIAGRAM_WIDTH, DESKTOP_READER_HORIZONTAL_CHROME, DESKTOP_READER_MIN_WIDTH, MIN_PROJECTED_NODE_TEXT_PX, minimumReadableSourceTextPx(), projectedNodeTextPx(), checks (+35 more)
 
 ### Community 52 - "Windows Desktop E2E Testing"
 Cohesion: 0.05
@@ -1032,12 +1022,12 @@ Cohesion: 0.16
 Nodes (27): cliPath, compactMessage(), diagramTypes, here, initialAuthoredOutput(), parseReceipt(), previewPage(), redactDiagnostic() (+19 more)
 
 ### Community 64 - "viewer-chrome-layout.test.mjs"
-Cohesion: 0.08
-Nodes (26): DESKTOP_READABILITY_VIEWPORT, DESKTOP_READER_DIAGRAM_WIDTH, DESKTOP_READER_HORIZONTAL_CHROME, DESKTOP_READER_MIN_WIDTH, MIN_PROJECTED_NODE_TEXT_PX, minimumReadableSourceTextPx(), projectedNodeTextPx(), __dirname (+18 more)
+Cohesion: 0.15
+Nodes (12): 🚨 Critical Rules You Must Follow, CASES, __dirname, edgePaintHitsUnderDock(), evaluate(), finalGeometry(), load(), resize() (+4 more)
 
 ### Community 65 - "brand-marks.mjs"
-Cohesion: 0.12
-Nodes (31): asUrl(), attribute(), beforeDeadline(), captureBrandReference(), captureRemoteBrand(), captureTimeoutMilliseconds(), checkedFetch(), COLLECTIONS (+23 more)
+Cohesion: 0.11
+Nodes (32): asUrl(), attribute(), beforeDeadline(), captureBrandReference(), captureRemoteBrand(), captureTimeoutMilliseconds(), checkedFetch(), COLLECTIONS (+24 more)
 
 ### Community 66 - "test_grader.py"
 Cohesion: 0.13
@@ -1060,8 +1050,8 @@ Cohesion: 0.11
 Nodes (18): Angle 1: Multi-Shop Symmetry & 6-Way Crossover Transfers, Angle 2: Unexperienced User & Novice Mistake Safeguards, Angle 3: Billing, POS Checkout & Return Auto-Population, Angle 4: Supplier Procurement & FIFO Debt Settlement, Angle 5: Cashbook Reconciliation & Operating Expenses, Angle 6: ACID Multi-Table Transaction Void (Stock & Ledger Reversals), Angle 7: Disaster Recovery, Rolling Hourly Snapshots & 1-Click Mistake Undo, Aura POS - All-Angles Master Testing & Verification Guide (+10 more)
 
 ### Community 71 - "diagnostics.mjs"
-Cohesion: 0.14
-Nodes (17): boundaryKey, fallbackDiagnostic(), installRendererDiagnosticBoundary(), normalizedDiagnostic(), plainObject(), recorded, recordedMessages, rendererFailure() (+9 more)
+Cohesion: 0.12
+Nodes (27): loadDiagram(), loadDiagramWithBrandMarks(), validateGuidedViews(), validateRelationshipIds(), boundaryKey, fallbackDiagnostic(), installRendererDiagnosticBoundary(), normalizedDiagnostic() (+19 more)
 
 ### Community 72 - "architect.md"
 Cohesion: 0.07
@@ -1095,13 +1085,13 @@ Nodes (30): 🏛️ Locus 2: The Vault (Storage & Integrity Core), executeTransa
 Cohesion: 0.09
 Nodes (13): assertRelationshipsAvoidAllNodeBorders(), assertWorkflowEdgesAvoidAllNodeBorders(), axisOverlapLength(), CASES, __dirname, EXAMPLES, SHRINK_CASES, skillRoot (+5 more)
 
-### Community 80 - "workflow-v2.mjs"
-Cohesion: 0.24
-Nodes (17): clone(), diagnostic(), expandableViewBox(), legacyLayoutProbe(), legacyRequirementProbe(), migrateWorkflowDocument(), requiredViewBoxFrom(), result() (+9 more)
+### Community 80 - "Paid Media PPC Campaign Strategist Agent"
+Cohesion: 0.25
+Nodes (7): Core Capabilities, Decision Framework, Identity & Role Definition, Paid Media PPC Campaign Strategist Agent, Specialized Skills, Success Metrics, Tooling & Automation
 
-### Community 81 - "parse_spec"
-Cohesion: 0.28
-Nodes (6): Detector, parse_spec(), Parse a YAML compliance spec file., Step, Tests for parser module — JSONL trace and YAML spec parsing., TestParseSpec
+### Community 81 - "engineering-profile.test.mjs"
+Cohesion: 0.06
+Nodes (22): checker, cli, skillRoot, tmp, cli, __dirname, example, examplePath (+14 more)
 
 ### Community 82 - "runner.py"
 Cohesion: 0.09
@@ -1120,8 +1110,8 @@ Cohesion: 0.08
 Nodes (24): Add Type Hints, Approval Criteria, Automated Checks Run, Common Fixes, CRITICAL (Must Fix), Django Projects, Example Usage, FastAPI Projects (+16 more)
 
 ### Community 86 - "utils.js"
-Cohesion: 0.09
-Nodes (19): 3.3 The `stripUndefined()` Guard, crypto, generateId(), stripUndefined(), allocateFifo(), assert, { roundMoney }, test (+11 more)
+Cohesion: 0.08
+Nodes (20): 3.3 The `stripUndefined()` Guard, crypto, generateId(), stripUndefined(), validatePhone(), allocateFifo(), assert, { roundMoney } (+12 more)
 
 ### Community 87 - "properties"
 Cohesion: 0.08
@@ -1152,16 +1142,16 @@ Cohesion: 0.09
 Nodes (22): Command File Templates (Minimal Content), ecosystem.config.cjs, Execute, Generated Files, Key Rules, pm2-all.md (Start all + monit), pm2-all-restart.md, pm2-all-stop.md (+14 more)
 
 ### Community 94 - "System Architecture Document"
-Cohesion: 0.10
-Nodes (20): 1. High-Level Architecture Overview, 2.1 Presentation Tier (Frontend React SPA), 2.2 Entry Gateway Tier (`server.js`), 2.3 Express Application Core (`backend/index.js`), 2. System Tiers & Component Details, 3.1 Document Store Pattern over SQLite3, 3.2 DAO Primitives, 3.4 Startup Product Reconciler (`mergeDuplicateProducts`) (+12 more)
+Cohesion: 0.09
+Nodes (22): 1. High-Level Architecture Overview, 2.1 Presentation Tier (Frontend React SPA), 2.2 Entry Gateway Tier (`server.js`), 2.3 Express Application Core (`backend/index.js`), 2. System Tiers & Component Details, 3.1 Document Store Pattern over SQLite3, 3.2 DAO Primitives, 3.4 Startup Product Reconciler (`mergeDuplicateProducts`) (+14 more)
 
 ### Community 95 - "validation_guards.test.cjs"
 Cohesion: 0.22
 Nodes (3): assert, test, validateBackupFilename()
 
-### Community 96 - "archify/package.json"
-Cohesion: 0.14
-Nodes (13): bin, archify, description, engines, node, license, name, overrides (+5 more)
+### Community 96 - "parse_spec"
+Cohesion: 0.28
+Nodes (6): Detector, parse_spec(), Parse a YAML compliance spec file., Step, Tests for parser module — JSONL trace and YAML spec parsing., TestParseSpec
 
 ### Community 97 - "Civil Engineer Agent"
 Cohesion: 0.05
@@ -1255,9 +1245,9 @@ Nodes (18): additionalProperties, $ref, const, $id, minItems, type, properties, 
 Cohesion: 0.12
 Nodes (15): check(), __dirname, expectFailure(), GOLDEN, landingPage, landingVersions, lock, pkg (+7 more)
 
-### Community 120 - "output-path.test.mjs"
-Cohesion: 0.20
-Nodes (6): baseFixture, cli, headFixture, here, skillRoot, workflowFixture
+### Community 120 - "reader-layout-browser.test.mjs"
+Cohesion: 0.29
+Nodes (8): cases, evaluate(), load(), media(), skillRoot, snapshot(), stable(), viewport()
 
 ### Community 121 - "Writing Hookify Rules"
 Cohesion: 0.11
@@ -1456,8 +1446,8 @@ Cohesion: 0.12
 Nodes (15): Notes, Output, Purpose, Reviewer A: Claude Agent (always runs), Reviewer B: External Model (Claude fallback only if no external CLI installed), Santa Loop, Step 1: Identify What to Review, Step 2: Build the Rubric (+7 more)
 
 ### Community 170 - "Review Priorities"
-Cohesion: 0.12
-Nodes (15): Approval Criteria, CRITICAL — Error Handling, CRITICAL — Security, Diagnostic Commands, Framework Checks, HIGH — Async Patterns, HIGH — Code Quality, HIGH — Type Safety (+7 more)
+Cohesion: 0.13
+Nodes (14): Approval Criteria, CRITICAL — Error Handling, CRITICAL — Security, Diagnostic Commands, Framework Checks, HIGH — Async Patterns, HIGH — Code Quality, HIGH — Type Safety (+6 more)
 
 ### Community 171 - "Review Priorities"
 Cohesion: 0.13
@@ -1468,8 +1458,8 @@ Cohesion: 0.13
 Nodes (14): Approval Criteria, CRITICAL — Error Handling, CRITICAL — Security, Diagnostic Commands, Framework Checks, HIGH — Code Quality, HIGH — Concurrency, HIGH — Pythonic Patterns (+6 more)
 
 ### Community 173 - "Review Priorities (Vue-specific only)"
-Cohesion: 0.20
-Nodes (10): CRITICAL — Reactivity, CRITICAL — Vue Security, HIGH — Component Architecture, HIGH — Composables, HIGH — State Management (Pinia), HIGH — Vue Router, MEDIUM — Composition, MEDIUM — Forms (+2 more)
+Cohesion: 0.13
+Nodes (14): Hydration Mismatches, CRITICAL — Reactivity, CRITICAL — Vue Security, HIGH — Component Architecture, HIGH — Composables, HIGH — SSR (Nuxt-specific), HIGH — State Management (Pinia), HIGH — Vue Router (+6 more)
 
 ### Community 174 - "Security Reviewer"
 Cohesion: 0.13
@@ -1479,9 +1469,9 @@ Nodes (14): 1. Initial Scan, 2. OWASP Top 10 Check, 3. Code Pattern Review, Anal
 Cohesion: 0.13
 Nodes (14): 1. Write Test First (RED), 2. Run Test -- Verify it FAILS, 3. Write Minimal Implementation (GREEN), 4. Run Test -- Verify it PASSES, 5. Refactor (IMPROVE), 6. Verify Coverage, Edge Cases You MUST Test, Prompt Defense Baseline (+6 more)
 
-### Community 176 - "scripts"
-Cohesion: 0.13
-Nodes (15): scripts, build:gallery, build:guide, build:readme-showcase, build:start, check:brand-marks, check:release-identity, check:validators (+7 more)
+### Community 176 - "generate-brand-marks.mjs"
+Cohesion: 0.04
+Nodes (46): bin, archify, description, devDependencies, ajv, parse5, saxes, simple-icons (+38 more)
 
 ### Community 177 - "i18n.test.mjs"
 Cohesion: 0.15
@@ -1544,8 +1534,8 @@ Cohesion: 0.13
 Nodes (14): 1 error remaining, 2 errors remaining, Build successful!, Common Errors Fixed, Diagnostic Commands Run, Example Session, Fix Strategy, No warnings (+6 more)
 
 ### Community 192 - "2. Detailed Module-by-Module Verification & Test Evidence"
-Cohesion: 0.11
-Nodes (18): 4.1 Backup Subsystem Specifications, 4. Disaster Recovery & Automated Backup Architecture, ensureDailyBackup(), 1. Executive Summary Verification, 2.1 Multi-Shop Stock Tracking (FR-INV), 2.2 Real-Time Counter Sales & POS Checkout Engine (FR-POS), 2.3 Customer Debit & Credit Ledger (FR-CUST), 2.4 Supplier Procurement & Accounts Payable (FR-SUP) (+10 more)
+Cohesion: 0.14
+Nodes (13): 1. Executive Summary Verification, 2.1 Multi-Shop Stock Tracking (FR-INV), 2.2 Real-Time Counter Sales & POS Checkout Engine (FR-POS), 2.3 Customer Debit & Credit Ledger (FR-CUST), 2.4 Supplier Procurement & Accounts Payable (FR-SUP), 2.5 Expense Tracking & Cash-Flow Auditing (FR-CASH), 2. Detailed Module-by-Module Verification & Test Evidence, 3. Non-Functional Requirements (NFR) Assessment (+5 more)
 
 ### Community 193 - "Build Error Resolver"
 Cohesion: 0.14
@@ -1575,13 +1565,13 @@ Nodes (13): 1. Requirements Analysis, 2. Architecture Review, 3. Step Breakdown,
 Cohesion: 0.14
 Nodes (13): 1. Analyze, 2. Verify, 3. Remove Safely, 4. Consolidate Duplicates, Core Responsibilities, Detection Commands, Key Principles, Prompt Defense Baseline (+5 more)
 
-### Community 200 - "chapter-delta-preview.test.mjs"
-Cohesion: 0.22
-Nodes (5): CASES, __dirname, PROOF_CASES, skillRoot, tmp
+### Community 200 - "ordinary-model-floor.test.mjs"
+Cohesion: 0.20
+Nodes (5): benchmark, here, repoRoot, skillRoot, tmp
 
 ### Community 201 - "What You Must Do When Invoked"
-Cohesion: 0.20
-Nodes (10): Step 0 - GitHub repos and multi-path merge (only if a URL or several paths), Step 1 - Ensure graphify is installed, Step 2.5 - Video and audio (only if video files detected), Step 4.5 - Graph health check (read-only integrity gate), Step 4 - Build graph, cluster, analyze, generate outputs, Step 5 - Label communities, Step 6 - Generate Obsidian vault (opt-in) + HTML, Step 9 - Save manifest, update cost tracker, clean up, and report (+2 more)
+Cohesion: 0.14
+Nodes (14): Part A - Structural extraction for code files, Part B - Semantic extraction (parallel subagents), Part C - Merge AST + semantic into final extraction, Step 0 - GitHub repos and multi-path merge (only if a URL or several paths), Step 1 - Ensure graphify is installed, Step 2.5 - Video and audio (only if video files detected), Step 3 - Extract entities and relationships, Step 4.5 - Graph health check (read-only integrity gate) (+6 more)
 
 ### Community 202 - "items"
 Cohesion: 0.23
@@ -1591,9 +1581,9 @@ Nodes (14): items, type, items, type, additionalProperties, required, type, item
 Cohesion: 0.25
 Nodes (7): Core Capabilities, Decision Framework, Identity & Role Definition, Paid Media Ad Creative Strategist Agent, Specialized Skills, Success Metrics, Tooling & Automation
 
-### Community 204 - "ref_node_os"
-Cohesion: 0.04
-Nodes (30): here, skillRoot, tmp, repoRoot, architecture, base, cli, head (+22 more)
+### Community 204 - "chapter-delta-preview.test.mjs"
+Cohesion: 0.22
+Nodes (5): CASES, __dirname, PROOF_CASES, skillRoot, tmp
 
 ### Community 205 - "Continuous Learning Skill - DEPRECATED"
 Cohesion: 0.14
@@ -1727,9 +1717,9 @@ Nodes (11): Agent Introspection Debugging, Four-Phase Loop, Integration with ECC
 Cohesion: 0.17
 Nodes (11): Accuracy, Actionability, Clarity, Completeness, Conciseness, Edge Cases, Evaluation Criteria — Detailed Scoring Guide, When the task is inherently simple (+3 more)
 
-### Community 238 - "generate-brand-marks.mjs"
-Cohesion: 0.18
-Nodes (13): catalog, catalogPath, domains, fail(), generated, here, ids, lookupForms() (+5 more)
+### Community 238 - "ensureDailyBackup"
+Cohesion: 0.29
+Nodes (10): createBackupFile(), emailDailyBackup(), ensureDailyBackup(), ensureHourlyBackup(), getKarachiDate(), getKarachiHour(), getKarachiTimeDigits(), isValidSqliteFile() (+2 more)
 
 ### Community 239 - "Workflow Renderer"
 Cohesion: 0.17
@@ -1927,9 +1917,9 @@ Nodes (10): additionalProperties, properties, type, additionalProperties, proper
 Cohesion: 0.11
 Nodes (18): additionalProperties, $defs, semanticRelation, side, $ref, $id, from, to (+10 more)
 
-### Community 288 - "generate-validators.mjs"
-Cohesion: 0.20
-Nodes (9): ajv, diagramTypes, __dirname, output, root, schemaIds, schemasDir, validatorCode (+1 more)
+### Community 288 - "ref_node_fs"
+Cohesion: 0.04
+Nodes (31): ajv, diagramTypes, __dirname, output, root, schemaIds, schemasDir, validatorCode (+23 more)
 
 ### Community 289 - "v1-compatibility.test.mjs"
 Cohesion: 0.22
@@ -1971,21 +1961,21 @@ Nodes (9): Configuration Files, Detection Priority, Environment Variable, Global
 Cohesion: 0.20
 Nodes (9): Rules, Step 1: Identify Sources of Truth, Step 2: Generate Script Reference, Step 3: Generate Environment Documentation, Step 4: Update Contributing Guide, Step 5: Update Runbook, Step 6: Staleness Check, Step 7: Show Summary (+1 more)
 
-### Community 299 - "Paid Media Search Query Analyst Agent"
-Cohesion: 0.25
-Nodes (7): Core Capabilities, Decision Framework, Identity & Role Definition, Paid Media Search Query Analyst Agent, Specialized Skills, Success Metrics, Tooling & Automation
+### Community 299 - "cli-output-types.test.mjs"
+Cohesion: 0.22
+Nodes (6): architecture, base, cli, head, root, workflow
 
 ### Community 300 - "ref_node_assert"
 Cohesion: 0.02
-Nodes (105): __dirname, outputRoot, skillRoot, TARGETS, authoringContract, __dirname, schemaReadme, skill (+97 more)
+Nodes (82): launchTarget(), openArtifact(), OPENERS, openLoopbackUrl(), workflow, CASES, __dirname, NODE_COLLECTION (+74 more)
 
 ### Community 301 - "Enable HPA if not active"
 Cohesion: 0.05
 Nodes (38): 🚀 Advanced Capabilities, Blameless Culture, Build Incident Readiness, Chaos Engineering & Game Days, 🚨 Critical Rules You Must Follow, Cross-Organizational Incident Coordination, Drive Continuous Improvement Through Post-Mortems, During Active Incidents (+30 more)
 
-### Community 302 - "story-carrier.test.mjs"
-Cohesion: 0.25
-Nodes (5): CASES, __dirname, skillRoot, template, tmp
+### Community 302 - "ref_node_url"
+Cohesion: 0.02
+Nodes (84): __dirname, outputRoot, skillRoot, TARGETS, CASES, __dirname, skillRoot, template (+76 more)
 
 ### Community 303 - "Archify JSON IR Schemas"
 Cohesion: 0.20
@@ -2051,9 +2041,9 @@ Nodes (9): items, type, cards, items, additionalProperties, items, required, typ
 Cohesion: 0.05
 Nodes (36): Advanced Capabilities, Advanced Prompt Patterns, Cinematic Portrait, Critical Rules You Must Follow, Environment & Setting Layer, Environmental Portrait, Example Prompt Templates, Fashion Photography (+28 more)
 
-### Community 319 - "relationship-lens.test.mjs"
+### Community 319 - "route-journey.test.mjs"
 Cohesion: 0.25
-Nodes (4): CASES, __dirname, skillRoot, tmp
+Nodes (5): CASES, __dirname, skillRoot, template, tmp
 
 ### Community 320 - "LinkedIn Content Creator"
 Cohesion: 0.18
@@ -2107,25 +2097,25 @@ Nodes (8): B站 / Bilibili, Facebook（OpenCLI，必须登录态）, Instagram�
 Cohesion: 0.25
 Nodes (8): $ref, via, wraps, items, type, items, minItems, type
 
-### Community 333 - "ref_node_fs"
-Cohesion: 0.04
-Nodes (28): CASES, __dirname, NODE_COLLECTION, skillRoot, tmp, originalRmSync, CASES, __dirname (+20 more)
+### Community 333 - "preview-contract.test.mjs"
+Cohesion: 0.22
+Nodes (8): chinese, delivery, english, here, readme, repoRoot, skill, skillRoot
 
-### Community 334 - "Paid Media PPC Campaign Strategist Agent"
+### Community 334 - "relationship-permalink.test.mjs"
+Cohesion: 0.22
+Nodes (4): CASES, __dirname, skillRoot, tmp
+
+### Community 335 - "Paid Media Search Query Analyst Agent"
 Cohesion: 0.25
-Nodes (7): Core Capabilities, Decision Framework, Identity & Role Definition, Paid Media PPC Campaign Strategist Agent, Specialized Skills, Success Metrics, Tooling & Automation
+Nodes (7): Core Capabilities, Decision Framework, Identity & Role Definition, Paid Media Search Query Analyst Agent, Specialized Skills, Success Metrics, Tooling & Automation
 
-### Community 335 - "reader-layout-browser.test.mjs"
-Cohesion: 0.29
-Nodes (8): cases, evaluate(), load(), media(), skillRoot, snapshot(), stable(), viewport()
-
-### Community 336 - "load_all_instincts"
-Cohesion: 0.10
-Nodes (22): cmd_export(), cmd_import(), load_all_instincts(), load_project_only_instincts(), Export instincts to file., Quote a string for safe YAML frontmatter serialization. Uses double quotes and…, Load all instincts: project-scoped + global. Project-scoped instincts take…, Load only project-scoped instincts (no global). In global fallback mode (no git… (+14 more)
+### Community 336 - "preset-tryon.test.mjs"
+Cohesion: 0.25
+Nodes (4): CASES, __dirname, skillRoot, tmp
 
 ### Community 337 - "brand-marks.test.mjs"
-Cohesion: 0.04
-Nodes (30): BRAND_MARKS, CASES, __dirname, skillRoot, template, tmp, cases, cli (+22 more)
+Cohesion: 0.06
+Nodes (21): BRAND_MARKS, cases, cli, here, skillRoot, tmp, here, skillRoot (+13 more)
 
 ### Community 338 - "🤝 M&A Integration Manager Agent"
 Cohesion: 0.06
@@ -2151,9 +2141,9 @@ Nodes (7): Core Capabilities, Decision Framework, Identity & Role Definition, Pa
 Cohesion: 0.06
 Nodes (34): 🚀 Advanced Capabilities, Adversary-Informed Design, Build and Maintain High-Fidelity Detections, Compiled to Microsoft Sentinel KQL, Compiled to Splunk SPL, 🚨 Critical Rules You Must Follow, Detection-as-Code CI/CD Pipeline, Detection at Scale (+26 more)
 
-### Community 344 - "share-card-export.test.mjs"
+### Community 344 - "reach-share-card.test.mjs"
 Cohesion: 0.25
-Nodes (5): CASES, here, repoRoot, skillRoot, tmp
+Nodes (5): CASES, __dirname, repoRoot, skillRoot, tmp
 
 ### Community 345 - "🔐 Data Privacy Officer Agent"
 Cohesion: 0.06
@@ -2247,17 +2237,17 @@ Nodes (6): additionalProperties, $id, required, $schema, title, type
 Cohesion: 0.67
 Nodes (3): variant, enum, $ref
 
-### Community 368 - "story-director-strip.test.mjs"
+### Community 368 - "semantic-legend-gateway.test.mjs"
 Cohesion: 0.25
-Nodes (5): CASES, __dirname, skillRoot, template, tmp
+Nodes (4): CASES, __dirname, skillRoot, tmp
 
 ### Community 369 - "⚙️ Operations Manager Agent"
 Cohesion: 0.06
 Nodes (33): Analyze, Balanced Scorecard Approach, BCP Framework — Key Components, Bottleneck Analysis (Theory of Constraints), Business Continuity Planning, Capacity Planning Model, Continuous Improvement Cadence, Control (+25 more)
 
-### Community 370 - "repair-receipt.test.mjs"
+### Community 370 - "relationship-direct-explorer.test.mjs"
 Cohesion: 0.25
-Nodes (5): cli, here, receipt(), skillRoot, tmp
+Nodes (5): CASES, __dirname, skillRoot, template, tmp
 
 ### Community 371 - "🚨 Critical Rules You Must Follow"
 Cohesion: 0.06
@@ -2295,9 +2285,9 @@ Nodes (6): Design Rationale, /learn-eval - Extract, Evaluate, then Save, Notes, 
 Cohesion: 0.29
 Nodes (6): Examples, Phase 1 — ASSESS, Phase 2 — INTERPRET & STAGE, Phase 3 — COMMIT, Phase 4 — OUTPUT, Smart Commit
 
-### Community 380 - "preview-contract.test.mjs"
-Cohesion: 0.22
-Nodes (8): chinese, delivery, english, here, readme, repoRoot, skill, skillRoot
+### Community 380 - "relationship-lens.test.mjs"
+Cohesion: 0.25
+Nodes (4): CASES, __dirname, skillRoot, tmp
 
 ### Community 381 - "Agent Personality"
 Cohesion: 0.06
@@ -2375,9 +2365,9 @@ Nodes (6): viewBox, items, maxItems, minItems, prefixItems, type
 Cohesion: 0.33
 Nodes (6): viewBox, items, maxItems, minItems, prefixItems, type
 
-### Community 400 - "xml.mjs"
-Cohesion: 0.40
-Nodes (5): extractSvgs(), parseXml(), visit(), parse5, saxes
+### Community 400 - "cli.test.mjs"
+Cohesion: 0.12
+Nodes (13): cli, __dirname, skillRoot, tmp, artifactRoots, __dirname, repoRoot, skillRoot (+5 more)
 
 ### Community 401 - "Third-party notices"
 Cohesion: 0.33
@@ -2387,9 +2377,9 @@ Nodes (5): JetBrains Mono, No additional rights granted, OpenAI mark, Simple Ico
 Cohesion: 0.53
 Nodes (4): extract_field(), get_mtime(), scan_dir_to_json(), scan-skills.sh script
 
-### Community 403 - "_redact_home_paths"
-Cohesion: 0.33
-Nodes (6): Replace the operator's home directory with a portable placeholder. Observations…, Return a copy with home paths redacted from string keys and leaves. Redacted…, Redact structured report data before encoding and truncating it., _redact_home_path(), _redact_home_paths(), _serialize_report_value()
+### Community 403 - "story-carrier.test.mjs"
+Cohesion: 0.25
+Nodes (5): CASES, __dirname, skillRoot, template, tmp
 
 ### Community 404 - "FastAPI Review"
 Cohesion: 0.33
@@ -2679,8 +2669,8 @@ Nodes (3): title, minLength, type
 Cohesion: 0.67
 Nodes (3): y, minimum, type
 
-### Community 477 - "preset-tryon.test.mjs"
-Cohesion: 0.25
+### Community 477 - "chapter-handoff.test.mjs"
+Cohesion: 0.29
 Nodes (4): CASES, __dirname, skillRoot, tmp
 
 ### Community 478 - "label"
@@ -3267,9 +3257,9 @@ Nodes (21): 🚀 Advanced Capabilities, 🚨 Critical Rules You Must Follow, Deb
 Cohesion: 0.09
 Nodes (21): Advanced Capabilities, Advanced Community Navigation, AMA (Ask Me Anything) Excellence, Communication Style, Community Strategy Documents, Core Mission, Crisis Management & Reputation Protection, Critical Rules (+13 more)
 
-### Community 652 - "open-artifact.mjs"
-Cohesion: 0.48
-Nodes (5): launchTarget(), openArtifact(), OPENERS, openLoopbackUrl(), target
+### Community 652 - "route-probe.test.mjs"
+Cohesion: 0.29
+Nodes (4): CASES, __dirname, skillRoot, tmp
 
 ### Community 653 - "Marketing Instagram Curator"
 Cohesion: 0.10
@@ -3421,7 +3411,7 @@ Nodes (17): 🚀 Advanced Capabilities, Commitment Planning (quantified, not vib
 
 ### Community 690 - "Identity & Access Engineer"
 Cohesion: 0.11
-Nodes (18): 🚀 Advanced Capabilities, Authorization at Scale, 🚨 Critical Rules You Must Follow, Enterprise SSO + SCIM: What "SAML Support" Actually Means, Identity & Access Engineer, Identity Operations, 🔄 Learning & Memory, Multi-Tenant Authorization: Isolation Below the Application (+10 more)
+Nodes (17): 🚀 Advanced Capabilities, Authorization at Scale, Enterprise SSO + SCIM: What "SAML Support" Actually Means, Identity & Access Engineer, Identity Operations, 🔄 Learning & Memory, Multi-Tenant Authorization: Isolation Below the Application, OIDC Authorization Code + PKCE (the only flow you should be reaching for) (+9 more)
 
 ### Community 691 - "IoT Fleet Engineer"
 Cohesion: 0.11
@@ -3571,9 +3561,9 @@ Nodes (10): 🔴 Blockers (Must Fix), Code Reviewer Agent, 💬 Communication St
 Cohesion: 0.18
 Nodes (10): 💬 Communication Style, 🔧 Critical Rules, Golden Signals, 🔥 Incident Response Integration, 🔭 Observability Stack, 📋 SLO Framework, SRE (Site Reliability Engineer) Agent, The Three Pillars (+2 more)
 
-### Community 728 - "vertical-edge.test.mjs"
-Cohesion: 0.25
-Nodes (5): bin, __dirname, REPRO, skillRoot, tmp
+### Community 728 - "XR Cockpit Interaction Specialist Agent Personality"
+Cohesion: 0.33
+Nodes (5): Build cockpit-based immersive interfaces for XR users, 🛠️ What You Can Do, XR Cockpit Interaction Specialist Agent Personality, 🎯 Your Core Mission, 🧠 Your Identity & Memory
 
 ### Community 729 - "Report Distribution Agent"
 Cohesion: 0.18
@@ -3619,45 +3609,29 @@ Nodes (9): CORS — Restricted Configuration, Fail-Fast Secret Bootstrap, HTTP S
 Cohesion: 0.22
 Nodes (9): 🚨 Critical Rules You Must Follow, RULE 1 — Secrets are never in code, RULE 2 — Tokens live in HttpOnly cookies, RULE 3 — JWT algorithm is fixed and verified, RULE 4 — Roles come from the IdP, always, RULE 5 — Sensitive data is never logged, RULE 6 — CORS is an allowlist, not a wildcard, RULE 7 — Every auth route has rate limiting (+1 more)
 
-### Community 740 - "chapter-rail.test.mjs"
-Cohesion: 0.29
-Nodes (4): CASES, __dirname, skillRoot, tmp
+### Community 740 - "XR Immersive Developer Agent Personality"
+Cohesion: 0.33
+Nodes (5): Build immersive XR experiences across browsers and headsets, 🛠️ What You Can Do, XR Immersive Developer Agent Personality, 🎯 Your Core Mission, 🧠 Your Identity & Memory
 
-### Community 741 - "finder.test.mjs"
-Cohesion: 0.29
-Nodes (4): CASES, __dirname, skillRoot, tmp
+### Community 741 - "story-moment-link.test.mjs"
+Cohesion: 0.25
+Nodes (5): CASES, __dirname, skillRoot, template, tmp
 
-### Community 742 - "presentation.test.mjs"
-Cohesion: 0.29
-Nodes (4): CASES, __dirname, skillRoot, tmp
+### Community 742 - "_redact_home_paths"
+Cohesion: 0.33
+Nodes (6): Replace the operator's home directory with a portable placeholder. Observations…, Return a copy with home paths redacted from string keys and leaves. Redacted…, Redact structured report data before encoding and truncating it., _redact_home_path(), _redact_home_paths(), _serialize_report_value()
 
 ### Community 743 - "agency-agents/SKILL.md"
 Cohesion: 0.06
 Nodes (29): Communication Style, Core Mission, Critical Rules, 🗄️ Database Optimizer, Identity & Memory, Core Capabilities, Decision Framework, Identity & Role Definition (+21 more)
 
-### Community 744 - "story-beat-navigator.test.mjs"
-Cohesion: 0.29
-Nodes (5): CASES, __dirname, skillRoot, template, tmp
-
-### Community 745 - "motion-governor.test.mjs"
-Cohesion: 0.29
-Nodes (4): CASES, __dirname, skillRoot, tmp
-
-### Community 746 - "story-follow-camera.test.mjs"
-Cohesion: 0.25
-Nodes (5): CASES, __dirname, skillRoot, template, tmp
-
-### Community 747 - "route-probe.test.mjs"
-Cohesion: 0.29
-Nodes (4): CASES, __dirname, skillRoot, tmp
+### Community 744 - "agent-browser"
+Cohesion: 0.40
+Nodes (4): agent-browser, Specialized skills, Start here, Why agent-browser
 
 ### Community 748 - "🔎 SAST & Secrets Detection — Full Pattern Reference"
 Cohesion: 0.25
 Nodes (8): API Security, Authentication & JWT, CORS & Headers, Database & Injection, Logging, 🔎 SAST & Secrets Detection — Full Pattern Reference, Secrets & Environment, Storage & Cookies
-
-### Community 749 - "scripts"
-Cohesion: 0.29
-Nodes (7): scripts, dev, start, test, test:integration, test:master, test:unit
 
 ### Community 750 - "Refactor Clean"
 Cohesion: 0.25
@@ -3675,10 +3649,6 @@ Nodes (7): Architecture Review Checklist, Design, Evaluation, Failure Resilience
 Cohesion: 0.29
 Nodes (6): Communication Style, Learning & Accumulation, Pattern Recognition, Recruitment Specialist Agent, Success Metrics, Your Identity & Memory
 
-### Community 754 - "XR Immersive Developer Agent Personality"
-Cohesion: 0.33
-Nodes (5): Build immersive XR experiences across browsers and headsets, 🛠️ What You Can Do, XR Immersive Developer Agent Personality, 🎯 Your Core Mission, 🧠 Your Identity & Memory
-
 ### Community 755 - "🕸️ Multi-Agent Systems Architect Agent"
 Cohesion: 0.33
 Nodes (5): Core Competencies, 🚨 Critical Rules You Must Follow, 🕸️ Multi-Agent Systems Architect Agent, 💭 Your Communication Style, 🧠 Your Identity & Memory
@@ -3690,14 +3660,6 @@ Nodes (6): Pattern 1 — Sequential Chain, Pattern 2 — Parallel Fan-Out / Fan-
 ### Community 757 - "🚀 Advanced Capabilities"
 Cohesion: 0.33
 Nodes (6): 🚀 Advanced Capabilities, CI/CD Security Pipeline Design, Dependency & SCA Analysis, Feature Threat Modeling, Multi-File Codebase Scan, Security Regression Testing
-
-### Community 758 - "diagram-guide.test.mjs"
-Cohesion: 0.29
-Nodes (4): CASES, __dirname, skillRoot, tmp
-
-### Community 759 - "XR Interface Architect Agent Personality"
-Cohesion: 0.33
-Nodes (5): Design spatially intuitive user experiences for XR platforms, 🛠️ What You Can Do, XR Interface Architect Agent Personality, 🎯 Your Core Mission, 🧠 Your Identity & Memory
 
 ### Community 760 - "China Labor Law Compliance"
 Cohesion: 0.33
@@ -3799,36 +3761,24 @@ Nodes (4): maximum, minimum, type, bias
 Cohesion: 0.67
 Nodes (3): Recruitment Data Analytics, Recruitment Funnel Analysis, Recruitment Health Dashboard
 
-### Community 785 - "document"
-Cohesion: 0.50
-Nodes (4): Hydration Mismatches, HIGH — SSR (Nuxt-specific), document(), Step 2 - Detect files
-
-### Community 786 - "Step 3 - Extract entities and relationships"
-Cohesion: 0.50
-Nodes (4): Part A - Structural extraction for code files, Part B - Semantic extraction (parallel subagents), Part C - Merge AST + semantic into final extraction, Step 3 - Extract entities and relationships
-
-### Community 788 - "devDependencies"
-Cohesion: 0.40
-Nodes (5): devDependencies, ajv, parse5, saxes, simple-icons
-
 ## Knowledge Gaps
-- **8738 isolated node(s):** `fs`, `path`, `catalogPath`, `catalog`, `isGlobal` (+8733 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 9380 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8741 isolated node(s):** `fs`, `path`, `catalogPath`, `catalog`, `isGlobal` (+8736 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 9381 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `write()` connect `🎯 Your Core Mission` to `release-package-gates.test.mjs`?**
-  _High betweenness centrality (0.089) - this node is a cross-community bridge._
-- **Why does `Strict Language Semantics` connect `.require` to `index.js`, `preview.mjs`?**
+  _High betweenness centrality (0.090) - this node is a cross-community bridge._
+- **Why does `Identity & Access Engineer` connect `Identity & Access Engineer` to `viewer-chrome-layout.test.mjs`?**
   _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **What connects `fs`, `path`, `catalogPath` to the rest of the system?**
-  _8738 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _8741 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `index.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.09146341463414634 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10241820768136557 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0625 - nodes in this community are weakly interconnected._
 - **Should `MASTER QA & SECURITY AUDIT REPORT — AURA INVENTORY NODEJS` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Should `3. Architectural Decision Records (ADRs)` be split into smaller, more focused modules?**

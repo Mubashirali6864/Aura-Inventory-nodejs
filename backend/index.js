@@ -62,7 +62,7 @@ app.use((req, res, next) => {
 });
 
 // Pure utility functions
-const { generateId, stripUndefined, roundMoney } = require('./utils.js');
+const { generateId, stripUndefined, roundMoney, validatePhone } = require('./utils.js');
 
 // Database and Backups Connection
 const hostingerDataDir = '/home/u835687348/domains/cms.multiplebusinesscompany.com/app_data';
@@ -172,12 +172,28 @@ const validateBackupFilename = (filename) => {
     return { safeName, filePath: resolvedPath };
 };
 
+const getKarachiDate = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
+const getKarachiHour = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' })).getHours();
+const getKarachiTimeDigits = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour12: false }).replace(/:/g, '');
+
+// Validate non-empty SQLite database file (prevents 0-byte or corrupt snapshots from listing/restoring)
+const isValidSqliteFile = (filePath) => {
+    try {
+        if (!fs.existsSync(filePath)) return false;
+        if (fs.statSync(filePath).size < 4096) return false;
+        const fd = fs.openSync(filePath, 'r');
+        const buf = Buffer.alloc(16);
+        fs.readSync(fd, buf, 0, 16, 0);
+        fs.closeSync(fd);
+        return buf.subarray(0, 15).toString() === 'SQLite format 3';
+    } catch (_) { return false; }
+};
+
 const createBackupFile = (prefix = 'backup') => {
     try {
-        if (!fs.existsSync(dbPath)) return null;
-        const now = new Date();
-        const dateStr = now.toISOString().split('T')[0];
-        const timeStr = now.toTimeString().split(' ')[0].replace(/:/g, '');
+        if (!isValidSqliteFile(dbPath)) return null;
+        const dateStr = getKarachiDate();
+        const timeStr = getKarachiTimeDigits();
         const filename = `${prefix}-${dateStr}-${timeStr}.sqlite`;
         const destPath = path.join(backupsDir, filename);
         fs.copyFileSync(dbPath, destPath);
@@ -201,7 +217,7 @@ const createBackupFile = (prefix = 'backup') => {
             size: stats.size,
             sizeFormatted: (stats.size / 1024).toFixed(1) + ' KB',
             createdAt: stats.mtimeMs,
-            label: `${dateStr} (${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`
+            label: `${dateStr} (${timeStr.slice(0, 2)}:${timeStr.slice(2, 4)})`
         };
     } catch (e) {
         console.error('[Backup] Failed to create backup file:', e);
@@ -209,15 +225,15 @@ const createBackupFile = (prefix = 'backup') => {
     }
 };
 
-// Automatically ensure today's backup exists
-const ensureDailyBackup = () => {
+// Automatically ensure today's backup exists (optionally refreshing with latest DB state)
+const ensureDailyBackup = (forceRefresh = false) => {
     try {
-        if (!fs.existsSync(dbPath)) return;
-        const todayStr = new Date().toISOString().split('T')[0];
+        if (!isValidSqliteFile(dbPath)) return;
+        const todayStr = getKarachiDate();
         const todayBackupName = `backup-${todayStr}.sqlite`;
         const destPath = path.join(backupsDir, todayBackupName);
-        if (!fs.existsSync(destPath)) {
-            console.log(`[Backup] Automatically generating daily backup for ${todayStr}...`);
+        if (forceRefresh || !isValidSqliteFile(destPath)) {
+            console.log(`[Backup] ${forceRefresh ? 'Refreshing' : 'Automatically generating'} daily backup for ${todayStr}...`);
             fs.copyFileSync(dbPath, destPath);
         }
     } catch (e) {
@@ -225,16 +241,15 @@ const ensureDailyBackup = () => {
     }
 };
 
-// Hourly rolling backup snapshot (keeps last 24 hours of hourly snapshots)
+// Hourly rolling backup snapshot (keeps last 24 hours of hourly snapshots in Pakistan Time)
 const ensureHourlyBackup = () => {
     try {
-        if (!fs.existsSync(dbPath)) return;
-        const now = new Date();
-        const dateStr = now.toISOString().split('T')[0];
-        const hourStr = String(now.getHours()).padStart(2, '0');
+        if (!isValidSqliteFile(dbPath)) return;
+        const dateStr = getKarachiDate();
+        const hourStr = String(getKarachiHour()).padStart(2, '0');
         const hourlyName = `backup-hourly-${dateStr}-${hourStr}00.sqlite`;
         const destPath = path.join(backupsDir, hourlyName);
-        if (!fs.existsSync(destPath)) {
+        if (!isValidSqliteFile(destPath)) {
             console.log(`[Backup] Generating hourly rolling snapshot: ${hourlyName}...`);
             fs.copyFileSync(dbPath, destPath);
         }
@@ -258,15 +273,38 @@ const ensureHourlyBackup = () => {
 ensureDailyBackup();
 ensureHourlyBackup();
 
-// Email daily backup via Resend API (once per day, guarded by settings table)
+// Active-Traffic Hourly Backup Trigger (ensures backups run on real usage even if background setInterval idles)
+let lastHourlyBackupCheck = 0;
+app.use((req, res, next) => {
+    if (process.env.APP_ENV !== 'test') {
+        const now = Date.now();
+        if (now - lastHourlyBackupCheck > 15 * 60 * 1000) {
+            lastHourlyBackupCheck = now;
+            try { ensureHourlyBackup(); } catch (_) { }
+            emailDailyBackup();
+        }
+    }
+    next();
+});
+
+// Email daily backup via Resend API (strictly once per day at End of Day in Pakistan Time)
+let isEmailBackupRunning = false;
 const emailDailyBackup = async () => {
+    if (isEmailBackupRunning) return;
+    isEmailBackupRunning = true;
     try {
         const apiKey = process.env.RESEND_API_KEY;
         const toEmail = process.env.BACKUP_EMAIL_TO;
         if (!apiKey || !toEmail) return;
 
+        // End-of-day guard: only send at or after EOD hour in Pakistan Time (default 23 = 11:00 PM PKT)
+        const rawHour = process.env.BACKUP_EMAIL_HOUR;
+        const parsedHour = (rawHour !== undefined && String(rawHour).trim() !== '') ? Number(rawHour) : NaN;
+        const eodHour = Number.isFinite(parsedHour) && parsedHour >= 0 && parsedHour <= 23 ? parsedHour : 23;
+        if (getKarachiHour() < eodHour) return;
+
         // Pakistan date for today guard
-        const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
+        const todayStr = getKarachiDate();
 
         // Check if already sent today
         await dbReadyPromise;
@@ -278,7 +316,8 @@ const emailDailyBackup = async () => {
         });
         if (sent === todayStr) { console.log('[EmailBackup] Already sent today, skipping.'); return; }
 
-        // Find today's backup file
+        // Refresh today's daily backup right before emailing so full day's transactions are included
+        ensureDailyBackup(true);
         const backupFile = path.join(backupsDir, `backup-${todayStr}.sqlite`);
         if (!fs.existsSync(backupFile)) { console.log('[EmailBackup] No backup file for today yet.'); return; }
 
@@ -292,7 +331,7 @@ const emailDailyBackup = async () => {
                 from: 'Aura POS <onboarding@resend.dev>',
                 to: [toEmail],
                 subject: `Aura POS Daily Backup - ${todayStr}`,
-                html: `<p>Attached is today's database backup (<strong>${fileSizeKB} KB</strong>).</p><p>Date: ${todayStr} (Pakistan Time)</p><p style="color:#888;font-size:12px">Sent automatically by Aura POS</p>`,
+                html: `<p>Attached is today's end-of-day database backup (<strong>${fileSizeKB} KB</strong>).</p><p>Date: ${todayStr} (Pakistan Time)</p><p style="color:#888;font-size:12px">Sent automatically by Aura POS</p>`,
                 attachments: [{ filename: `backup-${todayStr}.sqlite`, content: fileContent }]
             })
         });
@@ -303,27 +342,26 @@ const emailDailyBackup = async () => {
                 db.run(`INSERT OR REPLACE INTO settings (id, data) VALUES (?, ?)`,
                     ['last_email_backup_date', JSON.stringify({ value: todayStr })], (err) => err ? reject(err) : resolve());
             });
-            console.log(`[EmailBackup] Sent backup (${fileSizeKB} KB) to ${toEmail}`);
+            console.log(`[EmailBackup] Sent end-of-day backup (${fileSizeKB} KB) to ${toEmail}`);
         } else {
             const body = await res.text();
             console.error(`[EmailBackup] Resend API error ${res.status}: ${body}`);
         }
     } catch (e) {
         console.error('[EmailBackup] Error:', e.message || e);
+    } finally {
+        isEmailBackupRunning = false;
     }
 };
 
-// Daily automated backup schedule (every 6 hours checks and saves daily backup)
+// Automated backup schedule (checks every 15 minutes for hourly snapshots and 11 PM PKT end-of-day email)
 let dailyBackupTimer = null;
 let hourlyBackupTimer = null;
 if (process.env.APP_ENV !== 'test') {
-    // Send email backup on startup (after a short delay for DB init)
-    setTimeout(() => emailDailyBackup(), 10000);
-
     dailyBackupTimer = setInterval(() => {
         ensureDailyBackup();
         emailDailyBackup();
-    }, 6 * 60 * 60 * 1000);
+    }, 15 * 60 * 1000);
 
     // Hourly rolling snapshot schedule (every 15 minutes checks/records current hour)
     hourlyBackupTimer = setInterval(() => {
@@ -1038,9 +1076,12 @@ app.get('/api/customers/:id', async (req, res) => {
 
 app.post('/api/customers', async (req, res) => {
     try {
-        const { name } = req.body || {};
+        const { name, phone } = req.body || {};
         if (!name || typeof name !== 'string' || !name.trim()) {
             return res.status(400).json({ error: 'Customer name is required.' });
+        }
+        if (phone !== undefined && !validatePhone(phone)) {
+            return res.status(400).json({ error: 'Invalid phone number. Phone cannot contain letters and must have at least 7 digits.' });
         }
         const id = generateId();
         const newCustomer = { ...stripUndefined(req.body), name: name.trim(), balance: 0, totalPurchased: 0, totalPaid: 0, createdAt: Date.now() };
@@ -1061,9 +1102,29 @@ app.put('/api/customers/:id', async (req, res) => {
         if (safeUpdates.name !== undefined && (typeof safeUpdates.name !== 'string' || !safeUpdates.name.trim())) {
             return res.status(400).json({ error: 'Customer name cannot be empty.' });
         }
+        if (safeUpdates.phone !== undefined && !validatePhone(safeUpdates.phone)) {
+            return res.status(400).json({ error: 'Invalid phone number. Phone cannot contain letters and must have at least 7 digits.' });
+        }
         await update('customers', id, stripUndefined(safeUpdates));
         const updated = await getById('customers', id);
         res.json(updated);
+    } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+app.post('/api/customers/:id/opening-balance', async (req, res) => {
+    try {
+        const id = req.params.id;
+        const customer = await getById('customers', id);
+        if (!customer) return res.status(404).json({ error: 'Customer not found.' });
+        const { amount, note } = req.body || {};
+        const parsedAmount = Number(amount);
+        if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+            return res.status(400).json({ error: 'Adjustment amount must be a positive number.' });
+        }
+        const newBalance = roundMoney((Number(customer.balance) || 0) + parsedAmount);
+        const openingBalance = roundMoney((Number(customer.openingBalance) || 0) + parsedAmount);
+        await update('customers', id, { balance: newBalance, openingBalance });
+        res.json({ message: 'Opening balance updated', balance: newBalance, openingBalance });
     } catch (error) { res.status(500).json({ error: error.message }); }
 });
 
@@ -1491,10 +1552,15 @@ app.post('/api/sales', async (req, res) => {
                     const pid = item.id || item.productId;
                     if (!pid) continue;
                     const product = await getById('products', pid);
-                    if (product && (product.stock || 0) < item.quantity) {
-                        const err = new Error(`Insufficient stock for product: ${product.name}. Available: ${product.stock}, Requested: ${item.quantity}`);
-                        err.status = 400;
-                        throw err;
+                    if (product) {
+                        if ((product.stock || 0) < item.quantity) {
+                            const err = new Error(`Insufficient stock for product: ${product.name}. Available: ${product.stock}, Requested: ${item.quantity}`);
+                            err.status = 400;
+                            throw err;
+                        }
+                        if (item.purchasePrice === undefined || item.purchasePrice === null || Number(item.purchasePrice) === 0) {
+                            item.purchasePrice = Number(product.purchasePrice) || 0;
+                        }
                     }
                 }
             }
@@ -1799,6 +1865,15 @@ const voidSale = async (saleId) => {
             }
         }
     }
+    // 3.5 Void linked return transactions so reports/dashboard revenue is not distorted by orphaned returns
+    if (sale.type === 'Sale') {
+        const allSales = await getAll('sales');
+        for (const r of allSales) {
+            if (r.type === 'Return' && r.originalSaleId === saleId && !r.isVoided) {
+                await update('sales', r.id, { isVoided: true, status: 'Voided', voidedAt: Date.now() });
+            }
+        }
+    }
     // 4. Soft-delete / retain row marked voided
     await update('sales', saleId, { isVoided: true, status: 'Voided', voidedAt: Date.now() });
     return { message: 'Transaction voided successfully', isVoided: true, sale };
@@ -1829,12 +1904,15 @@ app.get('/api/suppliers/:id', async (req, res) => {
 
 app.post('/api/suppliers', async (req, res) => {
     try {
-        const { name, ...rest } = req.body || {};
+        const { name, phone, ...rest } = req.body || {};
         if (!name || typeof name !== 'string' || !name.trim()) {
             return res.status(400).json({ error: 'Supplier name is required.' });
         }
+        if (phone !== undefined && !validatePhone(phone)) {
+            return res.status(400).json({ error: 'Invalid phone number. Phone cannot contain letters and must have at least 7 digits.' });
+        }
         const id = generateId();
-        const newSupplier = { ...rest, name: name.trim(), balance: 0, totalPurchased: 0, totalPaid: 0, createdAt: Date.now() };
+        const newSupplier = { ...rest, name: name.trim(), ...(phone ? { phone: String(phone).trim() } : {}), balance: 0, totalPurchased: 0, totalPaid: 0, createdAt: Date.now() };
         await insert('suppliers', id, newSupplier);
         res.status(201).json({ id, ...newSupplier });
     } catch (error) { res.status(500).json({ error: error.message }); }
@@ -1852,9 +1930,29 @@ app.put('/api/suppliers/:id', async (req, res) => {
         if (safeUpdates.name !== undefined && (typeof safeUpdates.name !== 'string' || !safeUpdates.name.trim())) {
             return res.status(400).json({ error: 'Supplier name cannot be empty.' });
         }
+        if (safeUpdates.phone !== undefined && !validatePhone(safeUpdates.phone)) {
+            return res.status(400).json({ error: 'Invalid phone number. Phone cannot contain letters and must have at least 7 digits.' });
+        }
         await update('suppliers', id, stripUndefined(safeUpdates));
         const updated = await getById('suppliers', id);
         res.json(updated);
+    } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+app.post('/api/suppliers/:id/opening-balance', async (req, res) => {
+    try {
+        const id = req.params.id;
+        const supplier = await getById('suppliers', id);
+        if (!supplier) return res.status(404).json({ error: 'Supplier not found.' });
+        const { amount, note } = req.body || {};
+        const parsedAmount = Number(amount);
+        if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+            return res.status(400).json({ error: 'Adjustment amount must be a positive number.' });
+        }
+        const newBalance = roundMoney((Number(supplier.balance) || 0) + parsedAmount);
+        const openingBalance = roundMoney((Number(supplier.openingBalance) || 0) + parsedAmount);
+        await update('suppliers', id, { balance: newBalance, openingBalance });
+        res.json({ message: 'Opening balance updated', balance: newBalance, openingBalance });
     } catch (error) { res.status(500).json({ error: error.message }); }
 });
 
@@ -1977,7 +2075,7 @@ app.post('/api/purchases', async (req, res) => {
                         }
                         await update('products', product.id, {
                             stock: (product.stock || 0) + (Number(item.quantity) || 0),
-                            purchasePrice: (Number(product.purchasePrice) > 0) ? product.purchasePrice : (Number(item.costPrice) || 0),
+                            purchasePrice: (Number(item.costPrice) > 0) ? Number(item.costPrice) : (Number(product.purchasePrice) || 0),
                             supplierId, supplierName
                         });
                     }
@@ -2261,7 +2359,7 @@ app.get('/api/backups', (req, res) => {
         const todayUtcMs = Date.parse(todayStr + 'T00:00:00Z');
 
         const files = fs.readdirSync(backupsDir)
-            .filter(f => f.endsWith('.sqlite') || f.endsWith('.db'))
+            .filter(f => (f.endsWith('.sqlite') || f.endsWith('.db')) && isValidSqliteFile(path.join(backupsDir, f)))
             .map(filename => {
                 const filePath = path.join(backupsDir, filename);
                 const stats = fs.statSync(filePath);
@@ -2354,6 +2452,9 @@ app.post('/api/backups/restore', async (req, res) => {
         const validated = validateBackupFilename(filename);
         if (!validated || !fs.existsSync(validated.filePath)) {
             return res.status(404).json({ error: `Backup file ${filename} does not exist.` });
+        }
+        if (!isValidSqliteFile(validated.filePath)) {
+            return res.status(400).json({ error: `Backup file ${filename} is empty or corrupted and cannot be restored.` });
         }
 
         // 1. Automatically create a safety backup of current state first
@@ -2489,7 +2590,7 @@ app.get('/api/undo/status', async (req, res) => {
             ensureHourlyBackup();
             const now = Date.now();
             const backups = fs.readdirSync(backupsDir)
-                .filter(f => (f.endsWith('.sqlite') || f.endsWith('.db')) && !f.startsWith('pre-undo-safety'))
+                .filter(f => (f.endsWith('.sqlite') || f.endsWith('.db')) && !f.startsWith('pre-undo-safety') && isValidSqliteFile(path.join(backupsDir, f)))
                 .map(filename => {
                     const filePath = path.join(backupsDir, filename);
                     const stats = fs.statSync(filePath);
@@ -2591,7 +2692,7 @@ app.post('/api/undo/rollback-snapshot', async (req, res) => {
         if (!targetFile && fs.existsSync(backupsDir)) {
             const now = Date.now();
             const backups = fs.readdirSync(backupsDir)
-                .filter(f => (f.endsWith('.sqlite') || f.endsWith('.db')) && !f.startsWith('pre-undo-safety'))
+                .filter(f => (f.endsWith('.sqlite') || f.endsWith('.db')) && !f.startsWith('pre-undo-safety') && isValidSqliteFile(path.join(backupsDir, f)))
                 .map(f => ({ name: f, mtime: fs.statSync(path.join(backupsDir, f)).mtimeMs, ageMinutes: Math.round((now - fs.statSync(path.join(backupsDir, f)).mtimeMs) / (60 * 1000)) }))
                 .sort((a, b) => b.mtime - a.mtime);
 
@@ -2606,6 +2707,9 @@ app.post('/api/undo/rollback-snapshot', async (req, res) => {
         const validated = validateBackupFilename(targetFile);
         if (!validated || !fs.existsSync(validated.filePath)) {
             return res.status(404).json({ error: `Snapshot file ${targetFile} does not exist.` });
+        }
+        if (!isValidSqliteFile(validated.filePath)) {
+            return res.status(400).json({ error: `Snapshot file ${targetFile} is empty or corrupted.` });
         }
 
         // 1. Safety snapshot of current database state before rollback
@@ -2715,8 +2819,8 @@ app.post('/api/recalculate-balances', async (req, res) => {
                 .reduce((sum, s) => sum + (s.total || 0), 0);
 
             const netPurchased = totalPurchased - totalReturned;
-            // balance = what they still owe = netPurchased - totalPaid
-            const balance = netPurchased - totalPaid;
+            // balance = what they still owe = openingBalance + netPurchased - totalPaid
+            const balance = roundMoney((Number(customer.openingBalance) || 0) + netPurchased - totalPaid);
 
             await update('customers', customer.id, { totalPaid, totalPurchased: netPurchased, balance });
         }
@@ -2736,7 +2840,7 @@ app.post('/api/auth/login', async (req, res) => {
         if (password === currentPass) {
             return res.json({ success: true, message: 'Authentication successful' });
         }
-        return res.status(401).json({ error: 'Incorrect password. Default is admin000' });
+        return res.status(401).json({ error: 'Incorrect password. Please try again.' });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

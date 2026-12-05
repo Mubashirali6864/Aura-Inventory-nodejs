@@ -234,7 +234,8 @@
       "title": "Client Edge & Presentation",
       "items": [
         "Single Page Application built with React 18 & Vite, served from dist/",
-        "Apple-style Master Password lock screen (default: admin000) with in-settings password management and terminal lock",
+        "Master Password lock screen with generic auth error, 5-attempt lockout cooldown, 15-min session timeout, and persistent POS cart",
+        "Customer and Supplier Pending Balance adjustments route to dedicated /opening-balance APIs without fabricating fake sales or purchases",
         "Multi-shop POS & Inventory interface with All Shops as default tab (cross-shop distribution across Shop 1, Shop 2 & Shop 3)",
         "Company name branding across catalog & color-coded Shop indicators replacing redundant sale price columns",
         "POS billing stock cards display company name (supplier.shopName) under product titles",
@@ -248,19 +249,19 @@
       "dot": "emerald",
       "title": "Business Logic & Ledger",
       "items": [
-        "Express REST controllers managing Sales, Stock, Customers, Suppliers, and Cashbook",
+        "Express REST controllers managing Sales, Stock, Customers, Suppliers, Opening Balances, and Cashbook cumulative running balances",
         "Atomic down-payment and invoice balance tracking preventing ledger discrepancies",
         "Document-store DAO layer wrapping SQLite3 tables with JSON data payloads",
-        "Surgical debt-crediting & capped cash refund accounting on sales returns with auto-customer creation"
+        "Surgical debt-crediting, capped cash refund accounting on returns, and cascading void of linked returns when original sale is voided"
       ]
     },
     {
       "dot": "rose",
       "title": "Reliability & Integrity",
       "items": [
-        "Automated backup engine capturing hourly rolling snapshots and 6-hour daily backups",
-        "1-Click Surgical Undo & Time Machine rollbacks with full remainingBalance and customer ledger restoration",
-        "Input validation guards blocking negative stock exploitation, zero-balance overpays, and invalid prices"
+        "Automated backup engine capturing PKT-aligned hourly rolling snapshots (with 0-byte/corrupt snapshot rejection) and daily PKT end-of-day (11 PM PKT) Resend email backups once per day",
+        "1-Click Surgical Undo & Time Machine rollbacks with confirmation prompts and full remainingBalance/ledger restoration",
+        "Input validation guards blocking negative stock exploitation, zero-balance overpays, invalid phone letters, and invalid prices"
       ]
     },
     {
@@ -269,7 +270,7 @@
       "items": [
         "Modular Unit testing suite: stripUndefined DAO cleaner, roundMoney precision, Asia/Karachi timezone, and FIFO algorithms",
         "Multi-shop Integration testing: inventory parity, sales credit limits, returns cash capping, and ACID rollback voids",
-        "Master 12-suite automated test runner (113 assertions) with zero external test dependencies via Node.js native engine"
+        "Master 13-suite automated test runner (140 assertions) with zero external test dependencies via Node.js native engine"
       ]
     }
   ]

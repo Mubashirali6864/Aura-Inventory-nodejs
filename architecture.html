@@ -5576,7 +5576,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <ul>
           <li>&bull; Single Page Application built with React 18 &amp; Vite, served from dist/</li>
-          <li>&bull; Apple-style Master Password lock screen (default: admin000) with in-settings password management and terminal lock</li>
+          <li>&bull; Master Password lock screen with generic auth error, 5-attempt lockout cooldown, 15-min session timeout, and persistent POS cart</li>
+          <li>&bull; Customer and Supplier Pending Balance adjustments route to dedicated /opening-balance APIs without fabricating fake sales or purchases</li>
           <li>&bull; Multi-shop POS &amp; Inventory interface with All Shops as default tab (cross-shop distribution across Shop 1, Shop 2 &amp; Shop 3)</li>
           <li>&bull; Company name branding across catalog &amp; color-coded Shop indicators replacing redundant sale price columns</li>
           <li>&bull; POS billing stock cards display company name (supplier.shopName) under product titles</li>
@@ -5593,10 +5594,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>Business Logic &amp; Ledger</h3>
         </div>
         <ul>
-          <li>&bull; Express REST controllers managing Sales, Stock, Customers, Suppliers, and Cashbook</li>
+          <li>&bull; Express REST controllers managing Sales, Stock, Customers, Suppliers, Opening Balances, and Cashbook cumulative running balances</li>
           <li>&bull; Atomic down-payment and invoice balance tracking preventing ledger discrepancies</li>
           <li>&bull; Document-store DAO layer wrapping SQLite3 tables with JSON data payloads</li>
-          <li>&bull; Surgical debt-crediting &amp; capped cash refund accounting on sales returns with auto-customer creation</li>
+          <li>&bull; Surgical debt-crediting, capped cash refund accounting on returns, and cascading void of linked returns when original sale is voided</li>
         </ul>
       </div>
 
@@ -5606,9 +5607,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>Reliability &amp; Integrity</h3>
         </div>
         <ul>
-          <li>&bull; Automated backup engine capturing hourly rolling snapshots and 6-hour daily backups</li>
-          <li>&bull; 1-Click Surgical Undo &amp; Time Machine rollbacks with full remainingBalance and customer ledger restoration</li>
-          <li>&bull; Input validation guards blocking negative stock exploitation, zero-balance overpays, and invalid prices</li>
+          <li>&bull; Automated backup engine capturing PKT-aligned hourly rolling snapshots (with 0-byte/corrupt snapshot rejection) and daily PKT end-of-day (11 PM PKT) Resend email backups once per day</li>
+          <li>&bull; 1-Click Surgical Undo &amp; Time Machine rollbacks with confirmation prompts and full remainingBalance/ledger restoration</li>
+          <li>&bull; Input validation guards blocking negative stock exploitation, zero-balance overpays, invalid phone letters, and invalid prices</li>
         </ul>
       </div>
 
@@ -5620,7 +5621,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <ul>
           <li>&bull; Modular Unit testing suite: stripUndefined DAO cleaner, roundMoney precision, Asia/Karachi timezone, and FIFO algorithms</li>
           <li>&bull; Multi-shop Integration testing: inventory parity, sales credit limits, returns cash capping, and ACID rollback voids</li>
-          <li>&bull; Master 12-suite automated test runner (113 assertions) with zero external test dependencies via Node.js native engine</li>
+          <li>&bull; Master 13-suite automated test runner (140 assertions) with zero external test dependencies via Node.js native engine</li>
         </ul>
       </div>
     </div>

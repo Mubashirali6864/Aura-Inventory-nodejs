@@ -1,8 +1,8 @@
 {
   "backend/index.js": {
-    "mtime": 1796040025.2752495,
-    "seen": 1796040152.3598242,
-    "ast_hash": "f13b233dcd10f01f1a733c47dce0f400",
+    "mtime": 1796471107.0111384,
+    "seen": 1796471200.2507827,
+    "ast_hash": "587ff438cdc68473ee1959358b89616c",
     "semantic_hash": ""
   },
   "package.json": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": ""
   },
   "qa/architecture.json": {
-    "mtime": 1795697213.425144,
-    "seen": 1795697933.1708853,
-    "ast_hash": "f5f5f6263d721cfba227c747bbdb3299",
+    "mtime": 1796471108.8013382,
+    "seen": 1796471200.2508028,
+    "ast_hash": "a69bd23a364a0ac68723f4a2467d149e",
     "semantic_hash": ""
   },
   "qa/reports/comprehensive_prd_qa_results.json": {
@@ -3366,9 +3366,9 @@
     "semantic_hash": ""
   },
   "architecture.html": {
-    "mtime": 1796040005.5446932,
-    "seen": 1796040152.3612993,
-    "ast_hash": "423331e66e1beb3c489b01b8d7530722",
+    "mtime": 1796471012.6644201,
+    "seen": 1796471200.2520852,
+    "ast_hash": "5725be3d3bb68afdcbc95078e7927522",
     "semantic_hash": ""
   },
   "architecture.md": {
@@ -5040,9 +5040,9 @@
     "semantic_hash": ""
   },
   "backend/utils.js": {
-    "mtime": 1794338071.175392,
-    "seen": 1795535125.9877691,
-    "ast_hash": "2bd5ea1fec3cb4cb6537b2b80983baa4",
+    "mtime": 1796044250.2981794,
+    "seen": 1796044463.4539285,
+    "ast_hash": "a86826821efd548ba1f6a5c1d1a78307",
     "semantic_hash": ""
   },
   "qa/integration/acid_void_and_undo.test.cjs": {
@@ -5127,6 +5127,18 @@
     "mtime": 1794335352.978161,
     "seen": 1794336325.0833237,
     "ast_hash": "1c83b1c54f7da74b9dd47bdfd3dfdd93",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1796468621.6409006,
+    "seen": 1796471200.2508526,
+    "ast_hash": "3b4928e434c128e4040523daf05bce6a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/agent-browser/SKILL.md": {
+    "mtime": 1796468621.490111,
+    "seen": 1796471200.2516491,
+    "ast_hash": "f511e2d5d31ec7189de903dbc5d6e4a2",
     "semantic_hash": ""
   }
 }

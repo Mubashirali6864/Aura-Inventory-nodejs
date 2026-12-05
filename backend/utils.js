@@ -24,8 +24,19 @@ const roundMoney = (val) => {
     return Number.isFinite(num) ? Math.round(num * 100) / 100 : 0;
 };
 
+// Phone validation helper: ensures phone number contains only digits/valid symbols and at least 7 digits
+const validatePhone = (phone) => {
+    if (phone === undefined || phone === null) return true;
+    const str = String(phone).trim();
+    if (!str) return true;
+    if (/[a-zA-Z]/.test(str)) return false;
+    const digits = str.replace(/[^0-9]/g, '');
+    return digits.length >= 7;
+};
+
 module.exports = {
     generateId,
     stripUndefined,
-    roundMoney
+    roundMoney,
+    validatePhone
 };
